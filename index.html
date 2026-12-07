@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brunno Silva | Implementação comercial para escritórios de advocacia</title>
+<meta name="description" content="Advogado e implementador comercial. Estruturo atendimento, funil e fechamento de escritórios de advocacia para que a procura vire contrato assinado. Mais de 3.500 contratos fechados.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brunno Silva | Implementação comercial para escritórios de advocacia">
+<meta property="og:description" content="Atendimento, funil e fechamento estruturados para o seu escritório transformar procura em contrato assinado.">
+<meta property="og:image" content="https://brunnosillvadv.github.io/img/compartilhar.jpg">
+<meta property="og:url" content="https://brunnosillvadv.github.io/">
+<link rel="canonical" href="https://brunnosillvadv.github.io/">
+<meta name="theme-color" content="#0F0F12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --escuro:#0F0F12; --escuro2:#17171C; --escuro3:#22222A; --linha:#2E2E38;
+  --vermelho:#C8102E; --vermelho-esc:#8E0B20; --vermelho-claro:#E8364F;
+  --branco:#F5F5F5; --cinza:#B9B9C2; --cinza2:#85858F;
+  --papel:#F4F1EC; --tinta:#17171C; --tinta2:#55555E;
+  --fonte:'Montserrat',Arial,sans-serif; --serifa:'Playfair Display',Georgia,serif;
+  --larg:1160px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--escuro);color:var(--branco);font-family:var(--fonte);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.c{max-width:var(--larg);margin:0 auto;padding:0 28px}
+section{padding:104px 0}
+.pre{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--vermelho-claro);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.pre::before{content:"";width:34px;height:3px;background:var(--vermelho)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:20px}
+h2 i,h1 i{font-family:var(--serifa);font-weight:700;font-style:italic;color:var(--vermelho-claro);letter-spacing:-.01em}
+.sub{color:var(--cinza);font-size:18px;max-width:640px}
+.claro{background:var(--papel);color:var(--tinta)}
+.claro .sub{color:var(--tinta2)}
+.claro .pre{color:var(--vermelho)}
+.claro h2 i{color:var(--vermelho)}
+
+/* botões */
+.bt{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:16px;padding:17px 28px;border-radius:10px;transition:transform .15s,background .15s,border-color .15s;cursor:pointer;border:2px solid transparent;line-height:1.2}
+.bt svg{width:20px;height:20px;flex:none}
+.bt-v{background:var(--vermelho);color:#fff}
+.bt-v:hover{background:var(--vermelho-claro);transform:translateY(-2px)}
+.bt-l{border-color:var(--linha);color:var(--branco)}
+.bt-l:hover{border-color:var(--branco)}
+.claro .bt-l{border-color:#CFC9BF;color:var(--tinta)}
+a:focus-visible,.bt:focus-visible,summary:focus-visible{outline:3px solid var(--vermelho-claro);outline-offset:3px}
+
+/* topo */
+header{position:sticky;top:0;z-index:50;background:rgba(15,15,18,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+header .c{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.logo span.m{width:38px;height:38px;background:var(--vermelho);border-radius:8px;display:grid;place-items:center;font-size:15px;letter-spacing:.02em}
+.logo small{display:block;font-weight:500;font-size:11.5px;color:var(--cinza2);letter-spacing:.04em}
+nav{display:flex;gap:28px;font-size:14.5px;font-weight:600;color:var(--cinza)}
+nav a:hover{color:#fff}
+header .bt{padding:11px 18px;font-size:14px;white-space:nowrap}
+
+/* abertura */
+.hero{padding:0;position:relative;overflow:hidden}
+.palco{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);min-height:min(88vh,790px)}
+.palco .foto{position:relative;overflow:hidden;background:#3A2414}
+.palco .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.palco .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,18,0) 48%,rgba(15,15,18,.6) 80%,var(--escuro) 100%),linear-gradient(180deg,rgba(15,15,18,0) 68%,rgba(15,15,18,.7) 100%)}
+.palco .texto{align-self:center;padding:76px max(28px,calc((100vw - var(--larg))/2 + 28px)) 70px 52px}
+h1{font-size:clamp(36px,5.2vw,62px);font-weight:900;margin-bottom:24px}
+.hero .sub{font-size:19px;margin-bottom:30px;max-width:560px}
+.hero .micro{margin-top:18px}
+.acoes{display:flex;gap:14px;flex-wrap:wrap}
+.provas{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:var(--escuro2);position:relative}
+.provas .c{display:grid;grid-template-columns:repeat(3,1fr)}
+.prova{padding:30px 26px;border-left:1px solid var(--linha)}
+.prova:first-child{border-left:0;padding-left:0}
+.prova b{display:block;white-space:nowrap;font-size:clamp(26px,2.5vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.prova b em{font-style:normal;color:var(--vermelho-claro)}
+.prova span{color:var(--cinza);font-size:14.5px;display:block;margin-top:6px}
+
+/* problema */
+.grade4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.dor{background:#fff;border-radius:16px;padding:30px 26px;border-top:5px solid var(--vermelho);box-shadow:0 8px 28px rgba(23,23,28,.06)}
+.dor .n{font-size:13px;font-weight:800;color:var(--vermelho);letter-spacing:.14em}
+.dor h3{font-size:19.5px;margin:12px 0 10px;line-height:1.22}
+.dor p{color:var(--tinta2);font-size:15.5px}
+.perguntas{margin-top:56px;background:var(--tinta);color:var(--branco);border-radius:22px;padding:46px 46px 40px;display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.perguntas h3{font-size:27px;line-height:1.18}
+.perguntas h3 i{font-family:var(--serifa);font-style:italic;color:var(--vermelho-claro)}
+.perguntas p{color:var(--cinza);font-size:15.5px;margin-top:14px}
+.perguntas ol{list-style:none;counter-reset:q;display:grid;gap:0}
+.perguntas li{counter-increment:q;padding:17px 0 17px 54px;position:relative;border-bottom:1px solid var(--linha);font-weight:600;font-size:16.5px;line-height:1.4}
+.perguntas li:last-child{border-bottom:0}
+.perguntas li::before{content:counter(q);position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:8px;background:var(--vermelho);display:grid;place-items:center;font-weight:800;font-size:15px}
+
+/* método */
+.passos{margin-top:54px;display:grid;gap:0;border-top:1px solid var(--linha)}
+.passo{display:grid;grid-template-columns:110px 1fr 1.25fr;gap:30px;padding:34px 0;border-bottom:1px solid var(--linha);align-items:start}
+.passo .n{font-size:56px;font-weight:900;line-height:.9;color:var(--vermelho);letter-spacing:-.04em}
+.passo h3{font-size:23px;line-height:1.2}
+.passo h3 small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza2);margin-bottom:8px}
+.passo p{color:var(--cinza);font-size:16px}
+
+/* comparativo */
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.lado{border-radius:18px;padding:32px 30px;border:1px solid var(--linha);background:var(--escuro2)}
+.lado h3{font-size:19px;margin-bottom:18px}
+.lado ul{list-style:none;display:grid;gap:13px}
+.lado li{padding-left:32px;position:relative;font-size:16px;line-height:1.45;color:var(--cinza)}
+.lado li::before{position:absolute;left:0;top:-1px;font-weight:900;font-size:17px}
+.lado.antes li::before{content:"✕";color:var(--cinza2)}
+.lado.depois{border-color:var(--vermelho);background:linear-gradient(180deg,rgba(200,16,46,.16),rgba(200,16,46,.04))}
+.lado.depois li{color:var(--branco);font-weight:500}
+.lado.depois li::before{content:"✓";color:var(--vermelho-claro)}
+
+/* frentes */
+.grade3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.frente{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 8px 28px rgba(23,23,28,.06);display:flex;flex-direction:column}
+.frente svg{width:38px;height:38px;stroke:var(--vermelho);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.frente h3{font-size:20px;margin-bottom:10px;line-height:1.22}
+.frente p{color:var(--tinta2);font-size:15.5px}
+.frente.dest{background:var(--tinta);color:var(--branco)}
+.frente.dest p{color:var(--cinza)}
+.frente.dest svg{stroke:var(--vermelho-claro)}
+.frente ul{list-style:none;margin-top:18px;padding-top:18px;border-top:1px solid #E7E2D9;display:grid;gap:9px}
+.frente li{font-size:14.5px;font-weight:600;padding-left:22px;position:relative;line-height:1.4}
+.frente li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:2px;background:var(--vermelho)}
+.frente .ideal{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho);margin-bottom:10px}
+.faixa{margin-top:18px;background:var(--tinta);color:var(--branco);border-radius:16px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.faixa p{font-weight:600;font-size:16.5px;max-width:640px}
+.faixa p span{color:var(--cinza);font-weight:400}
+.faixa .bt{padding:14px 22px;font-size:15px}
+
+/* caso */
+.caso{background:linear-gradient(135deg,var(--vermelho-esc) 0%,var(--vermelho) 60%,#D9233F 100%);position:relative;overflow:hidden}
+.caso::after{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border:70px solid rgba(255,255,255,.07);border-radius:50%}
+.caso .pre{color:#fff}.caso .pre::before{background:#fff}
+.caso .dupla{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.caso h2{color:#fff}
+.caso p{color:rgba(255,255,255,.9)}
+.caso .nota{font-size:14px;color:rgba(255,255,255,.78);margin-top:22px;border-left:3px solid rgba(255,255,255,.5);padding-left:16px}
+.placar{background:rgba(15,15,18,.9);border-radius:22px;padding:40px 38px}
+.placar .salto{display:flex;align-items:center;gap:20px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.placar .de{font-size:58px;color:var(--cinza2)}
+.placar .para{font-size:112px;color:#fff}
+.placar .seta{width:54px;height:54px;flex:none;stroke:var(--vermelho-claro);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.placar .leg{color:var(--cinza);font-size:15.5px;margin-top:10px;font-weight:600}
+.placar ul{list-style:none;margin-top:26px;border-top:1px solid var(--linha)}
+.placar li{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px;color:var(--cinza)}
+.placar li b{color:#fff;font-weight:700;text-align:right}
+
+/* sobre */
+.sobre .dupla{display:grid;grid-template-columns:.82fr 1.18fr;gap:64px;align-items:center}
+.sobre .foto{position:relative}
+.sobre .foto img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;object-position:50% 6%;width:100%}
+.sobre .foto::after{content:"";position:absolute;left:-16px;bottom:-16px;width:44%;height:38%;border-left:5px solid var(--vermelho);border-bottom:5px solid var(--vermelho);border-radius:0 0 0 18px;pointer-events:none}
+.sobre p{color:var(--cinza);margin-bottom:16px}
+.sobre p b{color:#fff;font-weight:700}
+
+/* dúvidas */
+.duvidas .dupla{display:grid;grid-template-columns:.75fr 1.25fr;gap:60px;align-items:start}
+details{border-bottom:1px solid #D9D3C8}
+details:first-of-type{border-top:1px solid #D9D3C8}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-weight:700;font-size:17.5px;position:relative;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:28px;font-weight:500;color:var(--vermelho);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 44px 24px 0;color:var(--tinta2);font-size:16px}
+
+/* fechamento */
+.final{padding:0;position:relative;overflow:hidden;background:var(--escuro2);border-top:1px solid var(--linha)}
+.final .dupla{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end}
+.final .texto{padding:96px 0}
+.final h2{font-size:clamp(32px,4.4vw,52px)}
+.final .sub{margin-bottom:32px}
+.final .foto{max-width:380px;justify-self:center;align-self:end;position:relative;width:100%}
+.final .foto::before{content:"";position:absolute;inset:18% 6% 0 6%;background:radial-gradient(closest-side,rgba(200,16,46,.45),rgba(200,16,46,0));}
+.final .foto img{position:relative}
+.micro{font-size:13.5px;color:var(--cinza2);margin-top:16px}
+.oferta{list-style:none;display:grid;gap:12px;margin:0 0 32px}
+.oferta li{padding-left:36px;position:relative;font-weight:600;font-size:16.5px;line-height:1.4}
+.oferta li span{color:var(--cinza);font-weight:400}
+.oferta li::before{content:"";position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:6px;background:var(--vermelho)}
+.oferta li::after{content:"";position:absolute;left:8px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+
+footer{border-top:1px solid var(--linha);padding:38px 0;font-size:14px;color:var(--cinza2)}
+footer .c{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .links{display:flex;gap:22px;font-weight:600;color:var(--cinza)}
+footer .links a:hover{color:#fff}
+
+.zap-fixo{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .15s}
+.zap-fixo:hover{transform:scale(1.07)}
+.zap-fixo svg{width:30px;height:30px;fill:#fff}
+
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  nav{display:none}
+  section{padding:76px 0}
+  .palco{grid-template-columns:1fr;min-height:0}
+  .palco .texto{order:1;padding:50px 28px 38px}
+  .palco .foto{order:2;height:460px}
+  .palco .foto::after{background:linear-gradient(180deg,var(--escuro) 0%,rgba(15,15,18,0) 26%),linear-gradient(180deg,rgba(15,15,18,0) 74%,rgba(15,15,18,.75) 100%)}
+  .grade4{grid-template-columns:1fr 1fr}
+  .grade3,.compara{grid-template-columns:1fr}
+  .perguntas{grid-template-columns:1fr;padding:34px 26px;gap:26px}
+  .passo{grid-template-columns:70px 1fr;gap:8px 18px;padding:28px 0}
+  .passo .n{font-size:44px}
+  .passo p{grid-column:2}
+  .caso .dupla,.sobre .dupla,.duvidas .dupla,.final .dupla{grid-template-columns:1fr;gap:40px}
+  .sobre .foto{max-width:420px}
+  .final .texto{padding:70px 0 20px}
+  .final .foto{max-width:290px}
+  .placar .para{font-size:88px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .c{padding:0 20px}
+  .palco .texto{padding:42px 20px 32px}
+  .palco .foto{height:400px}
+  .logo small{display:none}
+  .provas .c{grid-template-columns:1fr}
+  .prova{border-left:0;border-top:1px solid var(--linha);padding:20px 0}
+  .prova:first-child{border-top:0}
+  .grade4{grid-template-columns:1fr}
+  .acoes .bt{width:100%;justify-content:center}
+  .placar{padding:30px 24px}
+  .placar .de{font-size:44px}.placar .para{font-size:76px}.placar .seta{width:40px;height:40px}
+  header .bt{padding:10px 11px;font-size:12.5px}
+  header .c{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="c">
+    <a class="logo" href="#topo" aria-label="Brunno Silva, início">
+      <span class="m">BS</span>
+      <span>Brunno Silva<small>Implementação comercial</small></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#problema">O problema</a>
+      <a href="#caso">Caso real</a>
+      <a href="#metodo">Método</a>
+      <a href="#frentes">Como trabalho</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="bt bt-v" data-zap href="#">Quero o diagnóstico</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="palco">
+    <div class="foto">
+      <img src="img/brunno-hero.jpg" width="1080" height="1620" alt="Brunno Silva, advogado e implementador comercial, sentado em uma poltrona de couro, de terno escuro e gravata vermelha, olhando para o lado" fetchpriority="high">
+    </div>
+    <div class="texto">
+      <p class="pre">Implementação comercial para escritórios de advocacia</p>
+      <h1>Seu escritório não perde contrato por falta de Direito. Perde no <i>atendimento.</i></h1>
+      <p class="sub">Sou advogado e implementador comercial. Estruturo o atendimento, o funil e o fechamento do seu escritório para que cada contato tenha resposta, condução e próximo passo, até o contrato assinado.</p>
+      <div class="acoes">
+        <a class="bt bt-v" data-zap href="#">Quero o meu diagnóstico</a>
+        <a class="bt bt-l" href="#metodo">Ver o método</a>
+      </div>
+      <p class="micro">Diagnóstico de 20 minutos, sem custo. Eu respondo pessoalmente.</p>
+    </div>
+  </div>
+  <div class="provas">
+    <div class="c">
+      <div class="prova"><b><em>3.500+</em></b><span>contratos fechados</span></div>
+      <div class="prova"><b>Grandes escritórios</b><span>onde atuo como gerente comercial</span></div>
+      <div class="prova"><b>Todo o Brasil</b><span>escritórios de diferentes portes e áreas</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="claro" id="problema">
+  <div class="c">
+    <p class="pre rev">O problema</p>
+    <h2 class="rev">O contrato se perde <i>antes</i> de chegar ao advogado</h2>
+    <p class="sub rev">A maioria dos escritórios acha que precisa de mais contatos. Quase sempre, o vazamento está no caminho entre a primeira mensagem e a assinatura.</p>
+    <div class="grade4">
+      <article class="dor rev"><span class="n">01</span><h3>Demora na primeira resposta</h3><p>A pessoa chama três escritórios ao mesmo tempo. Quem responde primeiro, e bem, conduz a conversa.</p></article>
+      <article class="dor rev"><span class="n">02</span><h3>Conversa sem condução</h3><p>O atendimento responde o que foi perguntado e para. Ninguém qualifica, ninguém leva para o próximo passo.</p></article>
+      <article class="dor rev"><span class="n">03</span><h3>Follow-up que ninguém faz</h3><p>Quem perguntou o valor, ficou de mandar documento ou disse "vou pensar" some, e ninguém retoma.</p></article>
+      <article class="dor rev"><span class="n">04</span><h3>Número que ninguém acompanha</h3><p>Sem etapa, responsável e indicador, o escritório não sabe quantos contratos perdeu no mês nem onde.</p></article>
+    </div>
+    <div class="perguntas rev">
+      <div>
+        <h3>Antes de investir em mais anúncio, responda <i>quatro perguntas</i></h3>
+        <p>Se alguma resposta for "não sei", o problema provavelmente começa antes do anúncio.</p>
+      </div>
+      <ol>
+        <li>Quanto tempo o seu escritório leva para dar a primeira resposta a uma pessoa?</li>
+        <li>Quantos contatos receberam proposta e nunca mais foram procurados?</li>
+        <li>Cada conversa aberta tem um próximo passo com data?</li>
+        <li>Quem acompanha esses números toda semana?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="caso" id="caso">
+  <div class="c dupla">
+    <div class="rev">
+      <p class="pre">Caso real</p>
+      <h2>Mais de 17 anos de escritório, e o cliente só chegava pela porta</h2>
+      <p>Montei com esse advogado duas coisas ao mesmo tempo: a estrutura digital e o comercial. Audiência sem comercial vira mensagem sem resposta. Comercial sem demanda vira equipe esperando o telefone tocar. Os dois precisam ser construídos juntos.</p>
+      <p class="nota">Cada escritório parte de um ponto diferente, e o resultado de um não é promessa para outro. O diagnóstico é o que mostra por onde começar.</p>
+    </div>
+    <div class="placar rev">
+      <div class="salto">
+        <span class="de">10</span>
+        <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        <span class="para">50</span>
+      </div>
+      <p class="leg">contratos por mês, em média</p>
+      <ul>
+        <li><span>Prazo</span><b>6 meses</b></li>
+        <li><span>Ponto de partida</span><b>Só atendimento presencial</b></li>
+        <li><span>Perfil do advogado</span><b>Mais de 120 mil seguidores, no orgânico</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="c">
+    <p class="pre rev">Método</p>
+    <h2 class="rev">Da primeira mensagem ao <i>contrato assinado</i></h2>
+    <p class="sub rev">Esse resultado não veio de talento isolado. Veio de processo que a equipe consegue repetir todos os dias, montado em cinco etapas.</p>
+    <div class="passos">
+      <div class="passo rev"><span class="n">01</span><h3><small>Etapa 1</small>Diagnóstico do atendimento</h3><p>Leio as conversas reais do escritório e meço onde os contatos param e por quê: tempo de resposta, condução, proposta e retomada.</p></div>
+      <div class="passo rev"><span class="n">02</span><h3><small>Etapa 2</small>Funil e CRM</h3><p>Cada oportunidade passa a ter etapa, responsável e próximo passo com data. Nada fica solto no WhatsApp.</p></div>
+      <div class="passo rev"><span class="n">03</span><h3><small>Etapa 3</small>Scripts de atendimento</h3><p>Roteiros de abordagem, qualificação, fechamento e follow-up, escritos para a área e para o perfil de cliente do seu escritório.</p></div>
+      <div class="passo rev"><span class="n">04</span><h3><small>Etapa 4</small>Treinamento da equipe</h3><p>Treino com base em conversas reais, até a equipe conduzir o atendimento do começo ao fim sem depender do sócio.</p></div>
+      <div class="passo rev"><span class="n">05</span><h3><small>Etapa 5</small>Acompanhamento de indicadores</h3><p>Depois de implantado, acompanho os números e ajusto o que trava, para o resultado se manter.</p></div>
+    </div>
+    <div class="compara rev">
+      <div class="lado antes">
+        <h3>Sem processo</h3>
+        <ul>
+          <li>Cada pessoa atende do seu jeito</li>
+          <li>O contato espera horas pela primeira resposta</li>
+          <li>Quem disse "vou pensar" nunca mais é procurado</li>
+          <li>O fechamento depende do sócio</li>
+          <li>Ninguém sabe quantos contatos viraram contrato</li>
+        </ul>
+      </div>
+      <div class="lado depois">
+        <h3>Com o comercial implementado</h3>
+        <ul>
+          <li>A equipe segue o mesmo roteiro, escrito para a área</li>
+          <li>A primeira resposta sai rápido e já conduz a conversa</li>
+          <li>Toda conversa parada tem retomada com data e responsável</li>
+          <li>A equipe leva o contato até a assinatura</li>
+          <li>Os números do funil são acompanhados de perto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="claro" id="frentes">
+  <div class="c">
+    <p class="pre rev">Como trabalho</p>
+    <h2 class="rev">Três formas de trabalhar, conforme o <i>momento</i> do escritório</h2>
+    <p class="sub rev">O método é o mesmo. O que muda é quem executa: a sua equipe, treinada por mim, ou um time dedicado.</p>
+    <div class="grade3">
+      <article class="frente rev">
+        <p class="ideal">Para quem quer o comercial montado</p>
+        <h3>Implementação comercial completa</h3>
+        <p>O comercial do escritório estruturado de ponta a ponta, do primeiro contato à assinatura.</p>
+        <ul><li>Diagnóstico do atendimento</li><li>Funil e CRM configurados</li><li>Scripts e treino do time</li></ul>
+      </article>
+      <article class="frente rev">
+        <p class="ideal">Para quem já tem equipe</p>
+        <h3>Treinamento da equipe</h3>
+        <p>O time que já atende passa a qualificar, conduzir e fechar com método, sem depender do sócio.</p>
+        <ul><li>Treino em cima de conversas reais</li><li>Roteiros por área do Direito</li><li>Acompanhamento mensal</li></ul>
+      </article>
+      <article class="frente rev">
+        <p class="ideal">Para quem não quer montar equipe</p>
+        <h3>Time de atendimento e fechamento</h3>
+        <p>Uma equipe dedicada atende os contatos do escritório e entrega o trabalho pronto para o advogado.</p>
+        <ul><li>Atendimento e qualificação</li><li>Reuniões agendadas para os advogados</li><li>Contrato fechado com a pasta completa</li></ul>
+      </article>
+    </div>
+    <div class="faixa rev">
+      <p>Não sabe qual é a sua? <span>O diagnóstico mostra por onde começar, e todas as frentes seguem com acompanhamento de indicadores.</span></p>
+      <a class="bt bt-v" data-zap href="#">Quero o meu diagnóstico</a>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="c dupla">
+    <div class="foto rev">
+      <img src="img/brunno-sobre.jpg" width="1000" height="1500" loading="lazy" alt="Brunno Silva de terno escuro e gravata vermelha, braços cruzados e sorrindo">
+    </div>
+    <div class="rev">
+      <p class="pre">Sobre</p>
+      <h2>Advogado que vive o <i>comercial</i> por dentro</h2>
+      <p>Sou <b>Brunno Silva</b>, advogado e implementador comercial. Atuo como gerente comercial em grandes escritórios de advocacia e estruturo o comercial de escritórios de todo o Brasil que querem transformar procura em contrato assinado.</p>
+      <p>Mais de <b>3.500 contratos fechados</b> me ensinaram que escritório raramente perde cliente por falta de conhecimento jurídico. Perde na demora para responder, na conversa sem condução e no follow-up que ninguém faz.</p>
+      <p>Meu trabalho acontece dentro da operação: leio as conversas, ouço os áudios, acompanho a equipe e ajusto o roteiro até o atendimento funcionar sem depender do sócio. Já fiz isso em escritórios de portes e áreas diferentes, do previdenciário ao empresarial.</p>
+      <p>E, por ser advogado, monto tudo com atenção às regras de publicidade da OAB e falando a língua de quem está do outro lado da mesa. <b>Não entrego um manual e vou embora: fico até a equipe executar.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="claro duvidas" id="duvidas">
+  <div class="c dupla">
+    <div class="rev">
+      <p class="pre">Dúvidas</p>
+      <h2>O que os sócios costumam <i>perguntar</i></h2>
+      <p class="sub">Não achou a sua dúvida? Me chame no WhatsApp e eu respondo.</p>
+    </div>
+    <div class="rev">
+      <details open>
+        <summary>Por onde o trabalho começa?</summary>
+        <p>Por uma conversa de 20 minutos, sem custo. Você me conta como o contato chega e quem atende, eu olho como o atendimento acontece hoje e aponto três pontos de melhora. Não levo apresentação pronta nem pacote para empurrar: antes de propor qualquer coisa, preciso entender onde o seu escritório está perdendo contrato. Se depois fizer sentido seguirmos juntos, ótimo. Se não fizer, os três pontos ficam com você.</p>
+      </details>
+      <details>
+        <summary>Meu escritório é pequeno. Serve para mim?</summary>
+        <p>Serve, e é justamente onde cada contrato a mais pesa no fim do mês. Em escritório pequeno, quem atende costuma ser o próprio sócio, entre uma audiência e outra, e o contato que esfria ali não volta. Você não precisa de equipe grande nem de sistema caro para começar. Precisa de resposta rápida, de uma conversa bem conduzida e de alguém retomando quem ficou parado. É isso que eu organizo primeiro.</p>
+      </details>
+      <details>
+        <summary>Minha equipe já atende do jeito dela. Vai aceitar mudar?</summary>
+        <p>É uma dúvida legítima, e por isso eu não chego com teoria. O treino parte das conversas reais do seu escritório. Quando a pessoa vê a própria conversa, entende em que ponto o contato esfriou e testa outro caminho no atendimento seguinte, a resistência cai. Ninguém gosta de ser corrigido, mas todo mundo gosta de fechar mais.</p>
+      </details>
+      <details>
+        <summary>Em quanto tempo aparece resultado?</summary>
+        <p>Depende do ponto de partida, e eu prefiro dizer isso a prometer prazo. Os primeiros ajustes são os mais simples: responder mais rápido e retomar quem ficou sem resposta. A mudança maior, com a equipe conduzindo sozinha do primeiro contato à assinatura, se constrói ao longo de meses. No caso que mostrei acima, foram seis.</p>
+      </details>
+      <details>
+        <summary>Isso é consultoria, treinamento ou terceirização?</summary>
+        <p>É implementação. Consultoria costuma entregar um relatório e ir embora, e treinamento solto se perde quando a rotina aperta. Eu monto o processo dentro do seu escritório, treino quem atende e acompanho até a equipe executar. Para quem não quer montar equipe, existe também a opção de um time dedicado cuidar do atendimento e do fechamento.</p>
+      </details>
+      <details>
+        <summary>Quanto custa?</summary>
+        <p>Depende do momento do escritório e da forma de trabalho: treinar a equipe que já existe é diferente de montar o comercial inteiro. Por isso eu não passo valor antes de olhar o seu atendimento. O diagnóstico não tem custo e, se fizer sentido seguir, você recebe uma proposta com escopo e valor definidos, sem surpresa no meio do caminho.</p>
+      </details>
+      <details>
+        <summary>Você atende só a área previdenciária?</summary>
+        <p>Não. O previdenciário é a área em que mais atuo, mas o método vale para toda área em que a pessoa chega com um problema e precisa decidir em quem confiar: trabalhista, família, empresarial, tributário. O que muda é o roteiro. A conversa com uma mãe que busca um benefício não é a mesma de um empresário com passivo tributário, e por isso cada script é escrito para a área e para o cliente do seu escritório.</p>
+      </details>
+      <details>
+        <summary>Preciso trocar o sistema que o escritório já usa?</summary>
+        <p>Não. Se o escritório já tem um CRM e a equipe está acostumada, eu organizo o funil dentro dele. Se hoje tudo acontece direto no WhatsApp, sem controle, aí eu indico e configuro uma ferramenta, normalmente o MindChat. O sistema é o de menos. O que muda o resultado é cada conversa ter etapa, responsável e próximo passo com data.</p>
+      </details>
+      <details>
+        <summary>Isso respeita as regras de publicidade da OAB?</summary>
+        <p>Respeita, e para mim isso não é detalhe. Sou advogado e conheço o Provimento 205/2021 e o Código de Ética por dentro. Nada de promessa de resultado, de captação indevida ou de abordagem que exponha o escritório. Vender bem na advocacia é atender bem: responder rápido, explicar com clareza e conduzir a pessoa até a decisão.</p>
+      </details>
+      <details>
+        <summary>Atende escritórios de fora da Bahia?</summary>
+        <p>Sim, trabalho com escritórios de todo o Brasil. Como o atendimento do seu escritório já acontece no WhatsApp e no CRM, eu acompanho as conversas, treino a equipe e meço os números a distância. O que faz diferença não é estar na mesma cidade. É ter alguém olhando o seu comercial de perto.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="diagnostico">
+  <div class="c dupla">
+    <div class="texto rev">
+      <p class="pre">O primeiro passo</p>
+      <h2>Em 20 minutos, descubra onde o seu escritório está <i>perdendo contrato.</i></h2>
+      <p class="sub">No Diagnóstico Flash eu olho como o seu escritório atende hoje e você sai da conversa com:</p>
+      <ul class="oferta">
+        <li>Onde os contatos param. <span>Na primeira resposta, na condução, na proposta ou na retomada.</span></li>
+        <li>Três pontos de melhora. <span>Em ordem de prioridade, para a equipe já aplicar.</span></li>
+        <li>Por onde começar. <span>O primeiro passo para o momento do seu escritório.</span></li>
+      </ul>
+      <a class="bt bt-v" data-zap href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
+        Quero o meu diagnóstico
+      </a>
+      <p class="micro">Sem custo e sem compromisso. Conversa direta comigo, sem robô.</p>
+    </div>
+    <div class="foto rev">
+      <img src="img/brunno-cta.webp" width="868" height="1300" loading="lazy" alt="Brunno Silva de camisa branca e gravata vermelha, com o paletó no ombro, sorrindo">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="c">
+    <p>© <span id="ano">2026</span> Brunno Silva · Advogado e implementador comercial</p>
+    <div class="links">
+      <a href="https://www.instagram.com/brunnosilva.co/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/brunno-silva-8081aa453" target="_blank" rel="noopener">LinkedIn</a>
+      <a data-zap href="#">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<a class="zap-fixo" data-zap href="#" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.220-.080-.390-.120-.550.120-.160.250-.630.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.110-.220-.170-.470-.290Z"/></svg>
+</a>
+
+<script>
+const ZAP = "557592454123";
+const MSG = "Olá, Brunno! Vim pelo seu site e quero o DIAGNÓSTICO do atendimento do meu escritório.";
+document.querySelectorAll("[data-zap]").forEach(a => {
+  a.href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(a.dataset.msg || MSG);
+  a.target = "_blank"; a.rel = "noopener";
+});
+document.getElementById("ano").textContent = new Date().getFullYear();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rev").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
