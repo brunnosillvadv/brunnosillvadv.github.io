@@ -12,6 +12,31 @@
 <meta property="og:url" content="https://brunnosillvadv.github.io/">
 <link rel="canonical" href="https://brunnosillvadv.github.io/">
 <meta name="theme-color" content="#0F0F12">
+<script>
+/* Medição (Google Analytics 4). Troque só o ID abaixo pelo ID real. */
+var GA_ID = "G-K83D5QED08";
+var GA_PAGINA = "site";
+if (GA_ID && GA_ID !== "G-XXXXXXXXXX") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  (function(){
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+    document.head.appendChild(s);
+  })();
+}
+function medir(evento, params) {
+  try {
+    if (typeof window.gtag !== "function") return;
+    var p = { pagina: GA_PAGINA };
+    for (var k in (params || {})) p[k] = params[k];
+    window.gtag("event", evento, p);
+  } catch (e) {}
+}
+</script>
 <link rel="icon" type="image/png" href="img/icone.png">
 <link rel="apple-touch-icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,7 +165,8 @@ h1{font-size:clamp(36px,5.2vw,62px);font-weight:900;margin-bottom:24px}
 .caso{background:linear-gradient(135deg,var(--vermelho-esc) 0%,var(--vermelho) 60%,#D9233F 100%);position:relative;overflow:hidden}
 .caso::after{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border:70px solid rgba(255,255,255,.07);border-radius:50%}
 .caso .pre{color:#fff}.caso .pre::before{background:#fff}
-.caso .dupla{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.caso .c{position:relative;z-index:1}
+.caso .dupla{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .caso h2{color:#fff}
 .caso p{color:rgba(255,255,255,.9)}
 .caso .nota{font-size:14px;color:rgba(255,255,255,.78);margin-top:22px;border-left:3px solid rgba(255,255,255,.5);padding-left:16px}
@@ -153,6 +179,66 @@ h1{font-size:clamp(36px,5.2vw,62px);font-weight:900;margin-bottom:24px}
 .placar ul{list-style:none;margin-top:26px;border-top:1px solid var(--linha)}
 .placar li{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px;color:var(--cinza)}
 .placar li b{color:#fff;font-weight:700;text-align:right}
+.casos2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.cx{padding:34px 32px;display:flex;flex-direction:column}
+.cx .et{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho-claro);margin-bottom:10px}
+.cx h3{font-size:22px;line-height:1.2;color:#fff;margin-bottom:10px}
+.cx .ctx{color:var(--cinza);font-size:15.5px;margin-bottom:26px}
+.cx .salto{gap:16px}
+.cx .salto .de{font-size:40px}
+.cx .salto .para{font-size:72px}
+.cx .salto .seta{width:40px;height:40px}
+.cx li{align-items:center}
+.cx li b.ad{font-size:22px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.cx li b.ad s{text-decoration:none;color:var(--cinza2)}
+.cx li b.ad u{text-decoration:none;color:var(--vermelho-claro);margin:0 5px}
+.cx .obs{font-size:14.5px;color:var(--cinza);margin-top:20px}
+.caso .aviso{margin-top:34px;max-width:780px}
+
+/* autoavaliação */
+.auto .dupla,.pedido .dupla{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.quiz{background:var(--escuro2);border:1px solid var(--linha);border-radius:22px;padding:36px 36px 28px;min-height:486px;display:flex;flex-direction:column}
+.quiz .prog{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);margin-bottom:24px;white-space:nowrap}
+.quiz .trilho{flex:1;height:6px;border-radius:99px;background:var(--escuro3);overflow:hidden}
+.quiz .trilho i{display:block;height:100%;width:0;background:var(--vermelho);border-radius:99px;transition:width .3s}
+.quiz h3{font-size:23px;line-height:1.25;margin-bottom:22px}
+.quiz h3:focus{outline:none}
+.ops{display:grid;gap:10px}
+.op{font:inherit;font-weight:600;font-size:16px;line-height:1.35;text-align:left;color:var(--branco);background:var(--escuro3);border:2px solid var(--linha);border-radius:12px;padding:15px 18px;cursor:pointer;transition:border-color .15s,background .15s}
+.op:hover{border-color:var(--vermelho-claro)}
+.op.sel{border-color:var(--vermelho);background:rgba(200,16,46,.18)}
+.quiz .pe{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:13.5px;color:var(--cinza2)}
+.quiz .volta{font:inherit;font-size:14px;font-weight:600;color:var(--cinza);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.quiz .volta:hover{color:#fff}
+.quiz .volta[hidden]{display:none}
+.quiz .selo-f{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:99px;background:rgba(200,16,46,.2);color:#FF8093;margin-bottom:18px}
+.quiz .res-t{color:var(--cinza);font-size:16.5px;margin-bottom:26px}
+.quiz .bt{align-self:flex-start}
+.lk{font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--cinza)}
+.lk:hover{color:#fff}
+.hero .micro+.micro{margin-top:10px;font-size:14.5px}
+.perguntas p .lk{color:var(--branco)}
+
+/* formulário */
+.form{background:var(--escuro2);border:1px solid var(--linha);border-radius:22px;padding:34px 34px 30px;display:grid;gap:22px}
+.campo{border:0;min-width:0}
+.campo>label,.campo legend{display:block;font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.campo input[type=text],.campo select{width:100%;font:inherit;font-size:16px;color:var(--branco);background-color:var(--escuro3);border:2px solid var(--linha);border-radius:10px;padding:14px 16px;color-scheme:dark}
+.campo select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9B9C2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px}
+.campo input::placeholder{color:var(--cinza2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;cursor:pointer}
+.chips span{display:block;font-weight:600;font-size:15px;line-height:1.2;padding:12px 16px;border-radius:10px;border:2px solid var(--linha);background:var(--escuro3);transition:border-color .15s,background .15s}
+.chips input:checked+span{border-color:var(--vermelho);background:rgba(200,16,46,.18)}
+.chips input:focus-visible+span{outline:3px solid var(--vermelho-claro);outline-offset:2px}
+.erro{display:none;color:#FF8093;font-size:14px;font-weight:600;margin-top:8px}
+.campo.inv .erro{display:block}
+.campo.inv input[type=text]{border-color:var(--vermelho-claro)}
+.form .bt{width:100%;justify-content:center}
+.form .micro{margin-top:-6px;text-align:center}
+button.bt{font-family:inherit}
+button:focus-visible,input[type=text]:focus-visible,select:focus-visible{outline:3px solid var(--vermelho-claro);outline-offset:2px}
 
 /* sobre */
 .sobre .dupla{display:grid;grid-template-columns:.82fr 1.18fr;gap:64px;align-items:center}
@@ -215,6 +301,8 @@ footer .links a:hover{color:#fff}
   .passo .n{font-size:44px}
   .passo p{grid-column:2}
   .caso .dupla,.sobre .dupla,.duvidas .dupla,.final .dupla{grid-template-columns:1fr;gap:40px}
+  .auto .dupla,.pedido .dupla{grid-template-columns:1fr;gap:34px}
+  .casos2{grid-template-columns:1fr;margin-top:40px}
   .sobre .foto{max-width:420px}
   .final .texto{padding:70px 0 20px}
   .final .foto{max-width:290px}
@@ -233,6 +321,14 @@ footer .links a:hover{color:#fff}
   .acoes .bt{width:100%;justify-content:center}
   .placar{padding:30px 24px}
   .placar .de{font-size:44px}.placar .para{font-size:76px}.placar .seta{width:40px;height:40px}
+  .cx{padding:28px 22px}
+  .cx .salto{gap:12px}
+  .cx .salto .de{font-size:34px}.cx .salto .para{font-size:60px}.cx .salto .seta{width:32px;height:32px}
+  .cx li b.ad{font-size:20px}
+  .quiz{padding:26px 20px 20px;min-height:500px}
+  .quiz h3{font-size:20px}
+  .quiz .bt{align-self:stretch;justify-content:center}
+  .form{padding:26px 20px 24px}
   header .bt{padding:10px 11px;font-size:12.5px}
   header .c{gap:10px}
 }
@@ -248,13 +344,13 @@ footer .links a:hover{color:#fff}
     </a>
     <nav aria-label="Seções">
       <a href="#problema">O problema</a>
-      <a href="#caso">Caso real</a>
+      <a href="#caso">Casos reais</a>
       <a href="#metodo">Método</a>
       <a href="#frentes">Como trabalho</a>
       <a href="#sobre">Sobre</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="bt bt-v" data-zap href="#">Quero o diagnóstico</a>
+    <a class="bt bt-v" data-zap data-local="topo" href="#">Quero o diagnóstico</a>
   </div>
 </header>
 
@@ -270,10 +366,11 @@ footer .links a:hover{color:#fff}
       <h1>Seu escritório não perde contrato por falta de Direito. Perde no <i>atendimento.</i></h1>
       <p class="sub">Sou advogado e implementador comercial. Estruturo o atendimento, o funil e o fechamento do seu escritório para que cada contato tenha resposta, condução e próximo passo, até o contrato assinado.</p>
       <div class="acoes">
-        <a class="bt bt-v" data-zap href="#">Quero o meu diagnóstico</a>
+        <a class="bt bt-v" data-zap data-local="abertura" href="#">Quero o meu diagnóstico</a>
         <a class="bt bt-l" href="#metodo">Ver o método</a>
       </div>
       <p class="micro">Diagnóstico de 20 minutos, sem custo. Eu respondo pessoalmente.</p>
+      <p class="micro"><a class="lk" href="#autoavaliacao">Ou descubra em 1 minuto se o seu escritório perde contrato no atendimento</a></p>
     </div>
   </div>
   <div class="provas">
@@ -300,6 +397,7 @@ footer .links a:hover{color:#fff}
       <div>
         <h3>Antes de investir em mais anúncio, responda <i>quatro perguntas</i></h3>
         <p>Se alguma resposta for "não sei", o problema provavelmente começa antes do anúncio.</p>
+        <p><a class="lk" href="#autoavaliacao">Responder agora, em 1 minuto</a></p>
       </div>
       <ol>
         <li>Quanto tempo o seu escritório leva para dar a primeira resposta a uma pessoa?</li>
@@ -311,27 +409,80 @@ footer .links a:hover{color:#fff}
   </div>
 </section>
 
-<section class="caso" id="caso">
+<section class="auto" id="autoavaliacao">
   <div class="c dupla">
     <div class="rev">
-      <p class="pre">Caso real</p>
-      <h2>Mais de 17 anos de escritório, e o cliente só chegava pela porta</h2>
-      <p>Montei com esse advogado duas coisas ao mesmo tempo: a estrutura digital e o comercial. Audiência sem comercial vira mensagem sem resposta. Comercial sem demanda vira equipe esperando o telefone tocar. Os dois precisam ser construídos juntos.</p>
-      <p class="nota">Cada escritório parte de um ponto diferente, e o resultado de um não é promessa para outro. O diagnóstico é o que mostra por onde começar.</p>
+      <p class="pre">Autoavaliação</p>
+      <h2>Seu escritório perde contrato no <i>atendimento?</i></h2>
+      <p class="sub">Descubra em 1 minuto. São 6 perguntas rápidas sobre o dia a dia do seu atendimento, sem cadastro e sem pedir nenhum dado seu.</p>
     </div>
-    <div class="placar rev">
-      <div class="salto">
-        <span class="de">10</span>
-        <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-        <span class="para">50</span>
+    <div class="quiz rev" id="quiz" aria-live="polite">
+      <noscript><p class="res-t">A autoavaliação precisa de JavaScript ativo no navegador. Se preferir, me chame direto no WhatsApp pelo botão da página.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="caso" id="caso">
+  <div class="c">
+    <div class="dupla">
+      <div class="rev">
+        <p class="pre">Casos reais</p>
+        <h2>Mais de 17 anos de escritório, e o cliente só chegava pela porta</h2>
+        <p>Montei com esse advogado duas coisas ao mesmo tempo: a estrutura digital e o comercial. Audiência sem comercial vira mensagem sem resposta. Comercial sem demanda vira equipe esperando o telefone tocar. Os dois precisam ser construídos juntos.</p>
       </div>
-      <p class="leg">contratos por mês, em média</p>
-      <ul>
-        <li><span>Prazo</span><b>6 meses</b></li>
-        <li><span>Ponto de partida</span><b>Só atendimento presencial</b></li>
-        <li><span>Perfil do advogado</span><b>Mais de 120 mil seguidores, no orgânico</b></li>
-      </ul>
+      <div class="placar rev">
+        <div class="salto">
+          <span class="de">10</span>
+          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          <span class="para">50</span>
+        </div>
+        <p class="leg">contratos por mês, em média</p>
+        <ul>
+          <li><span>Prazo</span><b>6 meses</b></li>
+          <li><span>Ponto de partida</span><b>Só atendimento presencial</b></li>
+          <li><span>Perfil do advogado</span><b>Mais de 120 mil seguidores, no orgânico</b></li>
+        </ul>
+      </div>
     </div>
+    <div class="casos2">
+      <article class="placar cx rev">
+        <p class="et">Previdenciário</p>
+        <h3>Escritório pequeno, sem audiência</h3>
+        <p class="ctx">Nenhuma audiência nas redes e o atendimento todo pelo WhatsApp, com uma atendente. Treinei a equipe em dois encontros e medi, antes e depois, a mudança nas conversas reais.</p>
+        <div class="salto" role="img" aria-label="De 14% para 77%">
+          <span class="de">14%</span>
+          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          <span class="para">77%</span>
+        </div>
+        <p class="leg">primeira mensagem dentro do padrão</p>
+        <ul>
+          <li><span>Ligações para lead, por semana</span><b class="ad" aria-label="de 3 para 13"><s>3</s><u>→</u>13</b></li>
+          <li><span>Valor do serviço apresentado antes do preço</span><b class="ad" aria-label="de 50% para 94%"><s>50%</s><u>→</u>94%</b></li>
+          <li><span>Perguntas de qualificação feitas</span><b class="ad" aria-label="de 44% para 79%"><s>44%</s><u>→</u>79%</b></li>
+          <li><span>Formulário de 5 ou 6 perguntas de uma vez</span><b>Eliminado</b></li>
+          <li><span>Base da medição</span><b>Mais de 100 conversas por medição</b></li>
+        </ul>
+        <p class="obs">Isso ainda não é contrato. É mudança de comportamento do atendimento, o indicador que vem antes do contrato.</p>
+      </article>
+      <article class="placar cx rev">
+        <p class="et">Auxílio-acidente</p>
+        <h3>Leads de anúncio, dois atendentes</h3>
+        <p class="ctx">Os leads chegam por anúncio e dois atendentes cuidam do fechamento. Estes são os números do primeiro mês medido.</p>
+        <div class="salto" role="img" aria-label="De 0% para 5,7%">
+          <span class="de">0%</span>
+          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          <span class="para">5,7%</span>
+        </div>
+        <p class="leg">conversão semanal</p>
+        <ul>
+          <li><span>Contratos no primeiro mês medido</span><b class="ad">20</b></li>
+          <li><span>Leads no mesmo mês</span><b class="ad">509</b></li>
+          <li><span>Conversão do mês</span><b class="ad">3,9%</b></li>
+          <li><span>Primeira resposta no expediente, mediana</span><b>1 a 4 minutos</b></li>
+        </ul>
+      </article>
+    </div>
+    <p class="nota aviso rev">Resultados medidos nas conversas e no CRM de cada escritório, no período indicado. Cada escritório parte de um ponto diferente. Não são promessa de resultado.</p>
   </div>
 </section>
 
@@ -399,7 +550,7 @@ footer .links a:hover{color:#fff}
     </div>
     <div class="faixa rev">
       <p>Não sabe qual é a sua? <span>O diagnóstico mostra por onde começar, e todas as frentes seguem com acompanhamento de indicadores.</span></p>
-      <a class="bt bt-v" data-zap href="#">Quero o meu diagnóstico</a>
+      <a class="bt bt-v" data-zap data-local="como_trabalho" href="#">Quero o meu diagnóstico</a>
     </div>
   </div>
 </section>
@@ -442,7 +593,7 @@ footer .links a:hover{color:#fff}
       </details>
       <details>
         <summary>Em quanto tempo aparece resultado?</summary>
-        <p>Depende do ponto de partida, e eu prefiro dizer isso a prometer prazo. Os primeiros ajustes são os mais simples: responder mais rápido e retomar quem ficou sem resposta. A mudança maior, com a equipe conduzindo sozinha do primeiro contato à assinatura, se constrói ao longo de meses. No caso que mostrei acima, foram seis.</p>
+        <p>Depende do ponto de partida, e eu prefiro dizer isso a prometer prazo. Os primeiros ajustes são os mais simples: responder mais rápido e retomar quem ficou sem resposta. A mudança maior, com a equipe conduzindo sozinha do primeiro contato à assinatura, se constrói ao longo de meses. No primeiro caso que mostrei acima, foram seis.</p>
       </details>
       <details>
         <summary>Isso é consultoria, treinamento ou terceirização?</summary>
@@ -472,6 +623,57 @@ footer .links a:hover{color:#fff}
   </div>
 </section>
 
+<section class="pedido" id="pedido">
+  <div class="c dupla">
+    <div class="rev">
+      <p class="pre">Peça seu diagnóstico</p>
+      <h2>Quatro respostas e a conversa já começa <i>no ponto.</i></h2>
+      <p class="sub">Preencha e o WhatsApp abre com a mensagem pronta. Assim eu já chego sabendo o básico do seu escritório.</p>
+      <p class="micro">Nada fica salvo no site. As respostas vão só na sua mensagem.</p>
+    </div>
+    <form class="form rev" id="form-diag" novalidate>
+      <div class="campo">
+        <label for="f-nome">Seu nome</label>
+        <input type="text" id="f-nome" name="nome" autocomplete="given-name" maxlength="60" placeholder="Como posso te chamar?" aria-describedby="f-nome-erro">
+        <p class="erro" id="f-nome-erro" role="alert">Escreva o seu nome para eu saber com quem falo.</p>
+      </div>
+      <div class="campo">
+        <label for="f-area">Área principal do escritório</label>
+        <select id="f-area" name="area">
+          <option value="">Selecione</option>
+          <option value="previdenciário">Previdenciário</option>
+          <option value="trabalhista">Trabalhista</option>
+          <option value="família">Família</option>
+          <option value="cível/consumidor">Cível/consumidor</option>
+          <option value="outra">Outra</option>
+        </select>
+      </div>
+      <fieldset class="campo">
+        <legend>Quantas pessoas atendem os leads?</legend>
+        <div class="chips">
+          <label><input type="radio" name="atendem" value="só eu"><span>Só eu</span></label>
+          <label><input type="radio" name="atendem" value="2 a 3 pessoas"><span>2 a 3</span></label>
+          <label><input type="radio" name="atendem" value="4 ou mais pessoas"><span>4 ou mais</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="campo">
+        <legend>Quantos leads chegam por mês?</legend>
+        <div class="chips">
+          <label><input type="radio" name="leads" value="até 50"><span>Até 50</span></label>
+          <label><input type="radio" name="leads" value="50 a 200"><span>50 a 200</span></label>
+          <label><input type="radio" name="leads" value="mais de 200"><span>Mais de 200</span></label>
+          <label><input type="radio" name="leads" value="não sei"><span>Não sei</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="bt bt-v">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
+        Pedir meu diagnóstico no WhatsApp
+      </button>
+      <p class="micro">Sem custo. Você confere a mensagem antes de enviar.</p>
+    </form>
+  </div>
+</section>
+
 <section class="final" id="diagnostico">
   <div class="c dupla">
     <div class="texto rev">
@@ -483,7 +685,7 @@ footer .links a:hover{color:#fff}
         <li>Três pontos de melhora. <span>Em ordem de prioridade, para a equipe já aplicar.</span></li>
         <li>Por onde começar. <span>O primeiro passo para o momento do seu escritório.</span></li>
       </ul>
-      <a class="bt bt-v" data-zap href="#">
+      <a class="bt bt-v" data-zap data-local="final" href="#">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
         Quero o meu diagnóstico
       </a>
@@ -503,25 +705,152 @@ footer .links a:hover{color:#fff}
     <div class="links">
       <a href="https://www.instagram.com/brunnosilva.co/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.linkedin.com/in/brunno-silva-8081aa453" target="_blank" rel="noopener">LinkedIn</a>
-      <a data-zap href="#">WhatsApp</a>
+      <a data-zap data-local="rodape" href="#">WhatsApp</a>
     </div>
   </div>
 </footer>
 
-<a class="zap-fixo" data-zap href="#" aria-label="Chamar no WhatsApp">
+<a class="zap-fixo" data-zap data-local="botao_flutuante" href="#" aria-label="Chamar no WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.220-.080-.390-.120-.550.120-.160.250-.630.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.110-.220-.170-.470-.290Z"/></svg>
 </a>
 
 <script>
 const ZAP = "557592454123";
 const MSG = "Olá, Brunno! Vim pelo seu site e quero o DIAGNÓSTICO do atendimento do meu escritório.";
+function zapUrl(msg) { return "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(msg); }
+function abrirZap(url) {
+  let w = null;
+  try { w = window.open(url, "_blank"); } catch (e) {}
+  if (w) { try { w.opener = null; } catch (e) {} } else { window.location.href = url; }
+}
 document.querySelectorAll("[data-zap]").forEach(a => {
-  a.href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(a.dataset.msg || MSG);
+  a.href = zapUrl(a.dataset.msg || MSG);
   a.target = "_blank"; a.rel = "noopener";
+  a.addEventListener("click", () => medir("clique_whatsapp", {local: a.dataset.local || "outro"}));
 });
 document.getElementById("ano").textContent = new Date().getFullYear();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll(".rev").forEach(el => io.observe(el));
+
+/* profundidade de rolagem */
+(function () {
+  const feitos = {};
+  function ver() {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    if (total <= 0) return;
+    const pct = (window.scrollY / total) * 100;
+    [50, 90].forEach(m => { if (pct >= m && !feitos[m]) { feitos[m] = true; medir("rolagem", {percentual: m}); } });
+  }
+  window.addEventListener("scroll", ver, {passive: true});
+})();
+
+/* formulário que termina no WhatsApp (nada é enviado a servidor) */
+(function () {
+  const f = document.getElementById("form-diag");
+  if (!f) return;
+  const nome = f.elements.nome, campoNome = nome.closest(".campo");
+  let iniciou = false;
+  function inicio() { if (!iniciou) { iniciou = true; medir("formulario_inicio", {}); } }
+  ["focusin", "input", "change"].forEach(ev => f.addEventListener(ev, inicio));
+  nome.addEventListener("input", () => { campoNome.classList.remove("inv"); nome.removeAttribute("aria-invalid"); });
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const n = nome.value.replace(/\s+/g, " ").trim().slice(0, 60);
+    if (n.length < 2 || !/[A-Za-zÀ-ÿ]{2}/.test(n)) {
+      campoNome.classList.add("inv"); nome.setAttribute("aria-invalid", "true"); nome.focus();
+      return;
+    }
+    const area = f.elements.area.value, atendem = f.elements.atendem.value, leads = f.elements.leads.value;
+    const linhas = ["DIAGNÓSTICO", "Olá, Brunno! Vim pelo seu site. Meu nome é " + n + " e quero o diagnóstico do atendimento do meu escritório."];
+    if (area) linhas.push("Área principal: " + area);
+    if (atendem) linhas.push("Quem atende os leads: " + atendem);
+    if (leads) linhas.push("Leads por mês: " + leads);
+    medir("formulario_envio", {area: area || "não informado", atendem: atendem || "não informado", leads: leads || "não informado"});
+    medir("clique_whatsapp", {local: "formulario"});
+    abrirZap(zapUrl(linhas.join("\n")));
+  });
+})();
+
+/* autoavaliação: uma pergunta por tela, sem coletar dado pessoal */
+(function () {
+  const cx = document.getElementById("quiz");
+  if (!cx) return;
+  const P = [
+    {r: "Primeira resposta", v: "na demora da primeira resposta",
+     q: "Quanto tempo o seu escritório leva para dar a primeira resposta a um contato novo?",
+     o: [["Até 5 minutos", 0], ["Até 1 hora", 1], ["Mais de 1 hora", 2], ["Não sei", 2]]},
+    {r: "Retomada de quem sumiu", v: "nos leads que somem sem retomada",
+     q: "Quando o lead para de responder, quantas vezes a equipe tenta retomar?",
+     o: [["Três vezes ou mais", 0], ["Uma ou duas vezes", 1], ["Nenhuma", 2], ["Não sei", 2]]},
+    {r: "Ligação para o lead", v: "na conversa que fica só na mensagem, sem ligação",
+     q: "A equipe liga para o lead ou fica só na mensagem?",
+     o: [["Liga sempre", 0], ["Liga às vezes", 1], ["Só mensagem", 2]]},
+    {r: "Script de atendimento", v: "na falta de um script que todos sigam",
+     q: "Existe um script de atendimento escrito?",
+     o: [["Existe e todos seguem", 0], ["Existe, mas cada um atende do seu jeito", 1], ["Não existe", 2]]},
+    {r: "Conversão por atendente", v: "na falta de número por atendente",
+     q: "Você mede a conversão de cada atendente?",
+     o: [["Meço toda semana", 0], ["Meço de vez em quando", 1], ["Não meço", 2]]},
+    {r: "Leads que viraram contrato no mês", v: "em não saber quantos leads viram contrato",
+     q: "Você sabe quantos leads viraram contrato no mês passado?",
+     o: [["Sei o número", 0], ["Tenho uma ideia", 1], ["Não sei", 2]]}
+  ];
+  const FAIXAS = {
+    baixo: {selo: "Risco baixo", t: "O básico do seu atendimento está de pé",
+      txt: v => "Pelas suas respostas, o escritório responde, retoma e acompanha número. " + (v ? "O ponto de atenção está " + v + ". " : "Nenhuma resposta acendeu alerta. ") + "Daqui para a frente, o ganho aparece no detalhe das conversas reais."},
+    medio: {selo: "Risco médio", t: "Tem contrato escapando em alguns pontos",
+      txt: v => "Parte do seu atendimento segue processo e parte depende de quem atendeu. O vazamento provável está " + v + ". São ajustes de rotina, e as conversas reais mostram por qual começar."},
+    alto: {selo: "Risco alto", t: "O contrato está escapando no atendimento",
+      txt: v => "Hoje o contrato depende mais de quem atendeu do que de processo. O vazamento provável está " + v + ". Antes de investir em mais anúncio, vale arrumar o atendimento."}
+  };
+  let i = 0, resp = [], iniciou = false;
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function foco() { const h = cx.querySelector("h3"); if (h && cx.dataset.pronto) h.focus({preventScroll: true}); cx.dataset.pronto = "1"; }
+  function pergunta() {
+    const p = P[i];
+    cx.innerHTML =
+      '<div class="prog"><span>Pergunta ' + (i + 1) + ' de ' + P.length + '</span><span class="trilho" role="progressbar" aria-valuemin="0" aria-valuemax="' + P.length + '" aria-valuenow="' + i + '" aria-label="Progresso"><i style="width:' + Math.round(i / P.length * 100) + '%"></i></span></div>' +
+      '<h3 tabindex="-1">' + esc(p.q) + '</h3>' +
+      '<div class="ops">' + p.o.map((o, k) => '<button type="button" class="op' + (resp[i] === k ? ' sel' : '') + '" data-k="' + k + '">' + esc(o[0]) + '</button>').join("") + '</div>' +
+      '<div class="pe"><button type="button" class="volta"' + (i === 0 ? ' hidden' : '') + '>Voltar</button><span>Sem cadastro. Nada fica salvo.</span></div>';
+    foco();
+  }
+  function resultado() {
+    const pontos = resp.reduce((s, k, j) => s + P[j].o[k][1], 0);
+    const faixa = pontos <= 3 ? "baixo" : pontos <= 8 ? "medio" : "alto";
+    const F = FAIXAS[faixa];
+    const piores = P.map((p, j) => ({v: p.v, n: p.o[resp[j]][1], j: j})).filter(x => x.n > 0).sort((a, b) => b.n - a.n || a.j - b.j);
+    const vaz = piores.slice(0, faixa === "baixo" ? 1 : 2).map(x => x.v).join(" e ");
+    const linhas = ["DIAGNÓSTICO", "Olá, Brunno! Fiz a autoavaliação do seu site.", "Resultado: " + F.selo.toLowerCase() + " de perder contrato no atendimento."];
+    P.forEach((p, j) => linhas.push(p.r + ": " + p.o[resp[j]][0].toLowerCase()));
+    linhas.push("Quero o diagnóstico do atendimento do meu escritório.");
+    cx.innerHTML =
+      '<div class="prog"><span>Resultado</span><span class="trilho"><i style="width:100%"></i></span></div>' +
+      '<span class="selo-f">' + F.selo + '</span>' +
+      '<h3 tabindex="-1">' + F.t + '</h3>' +
+      '<p class="res-t">' + esc(F.txt(vaz)) + '</p>' +
+      '<a class="bt bt-v" id="quiz-zap" target="_blank" rel="noopener" href="' + zapUrl(linhas.join("\n")) + '">Quero o meu diagnóstico</a>' +
+      '<div class="pe"><button type="button" class="volta">Refazer</button><span>Abre o WhatsApp com o seu resultado na mensagem.</span></div>';
+    cx.dataset.faixa = faixa;
+    foco();
+    medir("autoavaliacao_resultado", {faixa: faixa, pontos: pontos});
+  }
+  cx.addEventListener("click", e => {
+    const op = e.target.closest(".op"), volta = e.target.closest(".volta"), zap = e.target.closest("#quiz-zap");
+    if (op) {
+      if (!iniciou) { iniciou = true; medir("autoavaliacao_inicio", {}); }
+      resp[i] = Number(op.dataset.k);
+      i++;
+      if (i < P.length) pergunta(); else resultado();
+    } else if (volta) {
+      if (i >= P.length) { i = 0; resp = []; delete cx.dataset.faixa; } else if (i > 0) i--;
+      pergunta();
+    } else if (zap) {
+      medir("clique_whatsapp", {local: "autoavaliacao", faixa: cx.dataset.faixa});
+    }
+  });
+  pergunta();
+})();
 </script>
 </body>
 </html>
