@@ -446,6 +446,10 @@ footer .links a:hover{color:#fff}
 .logo .nb{font-weight:800;font-size:22px;letter-spacing:-.035em;line-height:1;display:flex;align-items:baseline;gap:6px;color:var(--branco)}
 .logo .nb em{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;color:var(--vermelho-claro);font-size:25px;letter-spacing:-.01em}
 @media(max-width:560px){.logo .nb{font-size:19px;gap:5px}.logo .nb em{font-size:22px}}
+.logo .nw{display:flex;flex-direction:column;gap:5px}
+.logo .nw small{display:block;font-weight:500;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza2);line-height:1}
+.logo .nb{font-size:20px}.logo .nb em{font-size:23px}
+@media(max-width:560px){.logo .nw small{display:none}.logo .nb{font-size:17px;gap:4px}.logo .nb em{font-size:20px}.logo .bs{font-size:22px}.logo{gap:9px}}
 </style>
 </head>
 <body>
@@ -453,7 +457,7 @@ footer .links a:hover{color:#fff}
 <header>
   <div class="c">
     <a class="logo" href="#topo" aria-label="Brunno Silva, início">
-      <span class="nb">Brunno <em>Silva</em></span>
+      <span class="bs" aria-hidden="true">B<i>S</i></span><span class="tr" aria-hidden="true"></span><span class="nw"><span class="nb">Brunno <em>Silva</em></span><small>Implementação comercial</small></span>
     </a>
     <nav aria-label="Seções">
       <a href="#problema">O problema</a>
