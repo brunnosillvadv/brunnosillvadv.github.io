@@ -179,6 +179,20 @@ h1{font-size:clamp(36px,5.2vw,62px);font-weight:900;margin-bottom:24px}
 .placar ul{list-style:none;margin-top:26px;border-top:1px solid var(--linha)}
 .placar li{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px;color:var(--cinza)}
 .placar li b{color:#fff;font-weight:700;text-align:right}
+.mult{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:99px;background:#fff;color:var(--vermelho-esc);margin-bottom:16px;align-self:flex-start}
+.sim{margin-top:18px;background:rgba(15,15,18,.92);border-radius:22px;padding:40px 38px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;position:relative;z-index:1}
+.sim .et{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho-claro);margin-bottom:10px}
+.sim h3{font-size:28px;line-height:1.15;color:#fff;margin-bottom:12px}
+.sim p{color:var(--cinza)}
+.sim .campos{display:grid;gap:16px;margin-top:22px}
+.sim label{display:block;font-weight:700;font-size:14.5px;color:#fff;margin-bottom:8px}
+.sim input{width:100%;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--escuro3);border:2px solid var(--linha);border-radius:10px;padding:13px 15px}
+.sim .res{text-align:center}
+.sim .res .g{font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#fff}
+.sim .res .l{font-weight:700;color:#fff;margin:8px 0 14px}
+.sim .res .ano{font-size:17px;color:var(--cinza);margin-bottom:22px}
+.sim .res .ano b{color:#fff}
+.sim .res .micro{font-size:13px;color:var(--cinza2);margin-top:14px}
 .casos2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
 .cx{padding:34px 32px;display:flex;flex-direction:column}
 .cx .et{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho-claro);margin-bottom:10px}
@@ -302,6 +316,7 @@ footer .links a:hover{color:#fff}
   .passo p{grid-column:2}
   .caso .dupla,.sobre .dupla,.duvidas .dupla,.final .dupla{grid-template-columns:1fr;gap:40px}
   .auto .dupla,.pedido .dupla{grid-template-columns:1fr;gap:34px}
+  .sim{grid-template-columns:1fr;padding:30px 24px;gap:30px}.sim h3{font-size:24px}.sim .res .g{font-size:64px}
   .casos2{grid-template-columns:1fr;margin-top:40px}
   .sobre .foto{max-width:420px}
   .final .texto{padding:70px 0 20px}
@@ -427,10 +442,12 @@ footer .links a:hover{color:#fff}
     <div class="dupla">
       <div class="rev">
         <p class="pre">Casos reais</p>
-        <h2>Mais de 17 anos de escritório, e o cliente só chegava pela porta</h2>
-        <p>Montei com esse advogado duas coisas ao mesmo tempo: a estrutura digital e o comercial. Audiência sem comercial vira mensagem sem resposta. Comercial sem demanda vira equipe esperando o telefone tocar. Os dois precisam ser construídos juntos.</p>
+        <h2>17 anos esperando o cliente entrar pela porta. Em 6 meses, 5 vezes mais contratos.</h2>
+        <p>O escritório era bom e conhecido, mas dependia de quem aparecia na recepção. Montei com esse advogado a estrutura digital e o comercial ao mesmo tempo. Resultado: de 10 para 50 contratos por mês, em média. São 40 contratos a mais todo mês, 480 em um ano.</p>
+        <p>Audiência sem comercial vira mensagem sem resposta. Comercial sem demanda vira equipe esperando o telefone tocar. Quem monta os dois juntos para de depender da sorte.</p>
       </div>
       <div class="placar rev">
+        <span class="mult">5x mais contratos</span>
         <div class="salto">
           <span class="de">10</span>
           <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
@@ -446,9 +463,10 @@ footer .links a:hover{color:#fff}
     </div>
     <div class="casos2">
       <article class="placar cx rev">
-        <p class="et">Previdenciário</p>
-        <h3>Escritório pequeno, sem audiência</h3>
-        <p class="ctx">Nenhuma audiência nas redes e o atendimento todo pelo WhatsApp, com uma atendente. Treinei a equipe em dois encontros e medi, antes e depois, a mudança nas conversas reais.</p>
+        <span class="mult">5,5x em duas semanas</span>
+        <p class="et">Previdenciário · uma atendente</p>
+        <h3>Sem audiência, sem equipe grande. Bastaram dois treinos.</h3>
+        <p class="ctx">O lead chegava, recebia um formulário de seis perguntas e sumia. Em dois encontros, a mesma atendente passou a abrir a conversa do jeito certo, ligar quatro vezes mais e mostrar o valor antes de falar de preço. Tudo medido nas conversas reais, antes e depois.</p>
         <div class="salto" role="img" aria-label="De 14% para 77%">
           <span class="de">14%</span>
           <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
@@ -462,12 +480,13 @@ footer .links a:hover{color:#fff}
           <li><span>Formulário de 5 ou 6 perguntas de uma vez</span><b>Eliminado</b></li>
           <li><span>Base da medição</span><b>Mais de 100 conversas por medição</b></li>
         </ul>
-        <p class="obs">Isso ainda não é contrato. É mudança de comportamento do atendimento, o indicador que vem antes do contrato.</p>
+        <p class="obs">Não troquei a equipe nem aumentei o anúncio. Mudou só a forma de atender. É esse comportamento que vem antes do contrato assinado.</p>
       </article>
       <article class="placar cx rev">
-        <p class="et">Auxílio-acidente</p>
-        <h3>Leads de anúncio, dois atendentes</h3>
-        <p class="ctx">Os leads chegam por anúncio e dois atendentes cuidam do fechamento. Estes são os números do primeiro mês medido.</p>
+        <span class="mult">20 contratos no 1º mês</span>
+        <p class="et">Auxílio-acidente · dois atendentes</p>
+        <h3>De semana sem nenhum contrato a 20 contratos no mês</h3>
+        <p class="ctx">O anúncio trazia lead todo dia e a semana fechava zerada. Com funil, script e resposta em minutos, os mesmos dois atendentes fecharam 20 contratos no primeiro mês medido.</p>
         <div class="salto" role="img" aria-label="De 0% para 5,7%">
           <span class="de">0%</span>
           <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
@@ -481,6 +500,26 @@ footer .links a:hover{color:#fff}
           <li><span>Primeira resposta no expediente, mediana</span><b>1 a 4 minutos</b></li>
         </ul>
       </article>
+    </div>
+    <div class="sim rev" id="simulador">
+      <div>
+        <p class="et">Simulação com os seus números</p>
+        <h3>Quantos contratos o seu escritório deixa na mesa todo mês?</h3>
+        <p>O anúncio já foi pago e o lead já chegou. O que muda a conta é quantos deles assinam. Coloque os seus números e veja o tamanho do vazamento.</p>
+        <div class="campos">
+          <div><label for="s-leads">Leads que chegam por mês</label><input id="s-leads" type="text" inputmode="numeric" value="200"></div>
+          <div><label for="s-conv">Quantos viram contrato hoje (%)</label><input id="s-conv" type="text" inputmode="decimal" value="3"></div>
+          <div><label for="s-hon">Honorário médio por contrato (R$)</label><input id="s-hon" type="text" inputmode="numeric" value="3000"></div>
+        </div>
+      </div>
+      <div class="res" aria-live="polite">
+        <p class="l">Se a conversão dobrar, são</p>
+        <div class="g" id="s-mais">+6</div>
+        <p class="l">contratos a mais por mês, com os mesmos leads</p>
+        <p class="ano"><b id="s-ano">+72 contratos</b> e <b id="s-rs">R$ 216.000</b> em honorários por ano que hoje se perdem no atendimento.</p>
+        <a class="bt bt-v" id="s-zap" href="#" target="_blank" rel="noopener">Quero parar de perder esses contratos</a>
+        <p class="micro">Simulação feita com os números que você digitou. Não é promessa de resultado.</p>
+      </div>
     </div>
     <p class="nota aviso rev">Resultados medidos nas conversas e no CRM de cada escritório, no período indicado. Cada escritório parte de um ponto diferente. Não são promessa de resultado.</p>
   </div>
@@ -850,6 +889,23 @@ document.querySelectorAll(".rev").forEach(el => io.observe(el));
     }
   });
   pergunta();
+})();
+
+(function(){
+  var L=document.getElementById("s-leads"),C=document.getElementById("s-conv"),H=document.getElementById("s-hon"),Z=document.getElementById("s-zap");
+  if(!L) return; var tocou=false;
+  function n(el){var v=parseFloat(String(el.value).replace(/\./g,"").replace(",",".").replace(/[^0-9.]/g,""));return isFinite(v)&&v>0?v:0;}
+  function calc(){
+    var leads=n(L),conv=Math.min(n(C),50),hon=n(H);
+    var mais=Math.round(leads*conv/100), ano=mais*12, rs=ano*hon;
+    document.getElementById("s-mais").textContent="+"+mais.toLocaleString("pt-BR");
+    document.getElementById("s-ano").textContent="+"+ano.toLocaleString("pt-BR")+" contratos";
+    document.getElementById("s-rs").textContent="R$ "+Math.round(rs).toLocaleString("pt-BR");
+    Z.href=zapUrl("DIAGNÓSTICO\nOlá, Brunno! Fiz a simulação no seu site.\nLeads por mês: "+leads.toLocaleString("pt-BR")+"\nConversão hoje: "+String(conv).replace(".",",")+"%\nSe dobrar: +"+mais+" contratos por mês.\nQuero o diagnóstico do atendimento do meu escritório.");
+  }
+  [L,C,H].forEach(function(el){el.addEventListener("input",function(){ if(!tocou){tocou=true;medir("simulador_inicio");} calc(); });});
+  Z.addEventListener("click",function(){medir("clique_whatsapp",{local:"simulador"});});
+  calc();
 })();
 </script>
 </body>
