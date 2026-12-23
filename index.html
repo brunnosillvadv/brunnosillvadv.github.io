@@ -436,6 +436,13 @@ footer .links a:hover{color:#fff}
   .logo .m{width:40px;height:40px}
   header .bt{padding:9px 9px;font-size:12px}
 }
+.logo{gap:13px}
+.logo .bs{font-weight:900;font-size:27px;letter-spacing:-.09em;line-height:1;color:var(--branco);padding-right:2px}
+.logo .bs i{font-style:normal;color:var(--vermelho-claro)}
+.logo .tr{width:1px;height:30px;background:#3A3A46;flex:none}
+.logo .n{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:1.35}
+.logo .n small{display:block;font-weight:500;font-size:9.5px;letter-spacing:.14em;color:var(--cinza2)}
+@media(max-width:560px){.logo{gap:10px}.logo .bs{font-size:23px}.logo .tr{height:24px}.logo .n{font-size:11.5px}.logo .n small{display:none}}
 </style>
 </head>
 <body>
@@ -443,8 +450,8 @@ footer .links a:hover{color:#fff}
 <header>
   <div class="c">
     <a class="logo" href="#topo" aria-label="Brunno Silva, início">
-      <img class="m" src="img/logo-bs-192.png" width="50" height="50" alt="">
-      <span>Brunno Silva<small>Implementação comercial</small></span>
+      <span class="bs" aria-hidden="true">B<i>S</i></span><span class="tr" aria-hidden="true"></span>
+      <span class="n">Brunno Silva<small>Implementação comercial</small></span>
     </a>
     <nav aria-label="Seções">
       <a href="#problema">O problema</a>
