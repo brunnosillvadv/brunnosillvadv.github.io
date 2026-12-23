@@ -46,7 +46,7 @@ function medir(evento, params) {
 :root{
   --escuro:#0F0F12; --escuro2:#17171C; --escuro3:#22222A; --linha:#2E2E38;
   --vermelho:#C8102E; --vermelho-esc:#8E0B20; --vermelho-claro:#E8364F;
-  --branco:#F5F5F5; --cinza:#B9B9C2; --cinza2:#85858F;
+  --branco:#F5F5F5; --cinza:#B9B9C2; --cinza2:#9C9CA8;
   --papel:#F4F1EC; --tinta:#17171C; --tinta2:#55555E;
   --fonte:'Montserrat',Arial,sans-serif; --serifa:'Playfair Display',Georgia,serif;
   --larg:1160px;
@@ -293,8 +293,11 @@ footer .c{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;ali
 footer .links{display:flex;gap:22px;font-weight:600;color:var(--cinza)}
 footer .links a:hover{color:#fff}
 
-.zap-fixo{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .15s}
-.zap-fixo:hover{transform:scale(1.07)}
+.zap-fixo{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .2s,opacity .2s;opacity:0;pointer-events:none;transform:translateY(12px)}
+.zap-fixo.on{opacity:1;pointer-events:auto;transform:none}
+.caso .dupla p+p{margin-top:14px}
+@media(max-width:700px){.zap-fixo{width:52px;height:52px;right:14px;bottom:14px}.zap-fixo svg{width:27px;height:27px}}
+.zap-fixo.on:hover{transform:scale(1.07)}
 .zap-fixo svg{width:30px;height:30px;fill:#fff}
 
 .rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
@@ -498,7 +501,9 @@ footer .links a:hover{color:#fff}
           <li><span>Leads no mesmo mês</span><b class="ad">509</b></li>
           <li><span>Conversão do mês</span><b class="ad">3,9%</b></li>
           <li><span>Primeira resposta no expediente, mediana</span><b>1 a 4 minutos</b></li>
+          <li><span>Base da medição</span><b>CRM do escritório</b></li>
         </ul>
+        <p class="obs">Mesma equipe de antes. O que mudou foi o funil, o roteiro e a velocidade da resposta.</p>
       </article>
     </div>
     <div class="sim rev" id="simulador">
@@ -907,6 +912,10 @@ document.querySelectorAll(".rev").forEach(el => io.observe(el));
   Z.addEventListener("click",function(){medir("clique_whatsapp",{local:"simulador"});});
   calc();
 })();
+
+(function(){var z=document.querySelector(".zap-fixo"),h=document.querySelector(".hero");if(!z)return;
+  if(!h||!("IntersectionObserver" in window)){z.classList.add("on");return;}
+  new IntersectionObserver(function(e){z.classList.toggle("on",!e[0].isIntersecting);},{threshold:0.15}).observe(h);})();
 </script>
 </body>
 </html>
