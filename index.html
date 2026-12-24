@@ -455,6 +455,106 @@ footer .links a:hover{color:#fff}
 .logo .nb{font-size:20px}.logo .nb em{font-size:23px}
 @media(max-width:560px){.logo .nw small{display:none}.logo .nb{font-size:17px;gap:4px}.logo .nb em{font-size:20px}.logo .bs{font-size:22px}.logo{gap:9px}}
 @media(max-width:560px){.logo .nw{gap:4px}.logo .nw small{display:block;font-size:7.5px;letter-spacing:.1em}}
+/* ===== 24/12/2026: página mais curta ===== */
+section{padding:84px 0}
+.ponte{margin-top:34px;font-weight:600;font-size:16.5px;color:var(--tinta)}
+.claro .lk{color:var(--vermelho)}
+.claro .lk:hover{color:var(--vermelho-esc)}
+.grade4{margin-top:40px}
+/* resultados */
+.res-topo{max-width:720px}
+.res-topo p:not(.pre){font-size:18px}
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.rc{background:rgba(15,15,18,.9);border-radius:20px;padding:30px 28px}
+.rc .salto{display:flex;align-items:center;gap:14px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.rc .de{font-size:34px;color:var(--cinza2)}
+.rc .para{font-size:62px;color:#fff}
+.rc .seta{width:34px;height:34px;flex:none;stroke:var(--vermelho-claro);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.caso .rc .leg{color:#fff;font-weight:700;font-size:16px;margin-top:14px;line-height:1.35}
+.caso .rc .ctx{color:var(--cinza);font-size:14.5px;margin-top:8px;line-height:1.45}
+.caso .aviso{margin-top:26px}
+/* método em cinco colunas */
+.passos{grid-template-columns:repeat(5,1fr);gap:14px;border-top:0;margin-top:44px}
+.passo{display:block;padding:26px 22px;border:1px solid var(--linha);border-radius:16px;background:var(--escuro2);position:relative}
+.passo .n{font-size:15px;letter-spacing:.14em;line-height:1;position:absolute;right:20px;top:24px;color:var(--cinza2);font-weight:800}
+.passo .ico{width:46px;height:46px;margin-bottom:18px}
+.passo .ico svg{width:23px;height:23px}
+.passo h3{font-size:18px;line-height:1.22;margin-bottom:10px}
+.passo h3 small{font-size:11.5px;margin-bottom:8px;color:var(--vermelho-claro)}
+.passo p{font-size:14.5px;line-height:1.5}
+.ferr{padding:22px 0}
+.ferr .c{gap:12px}
+.ferr p{font-size:14.5px}
+.difer{padding-bottom:84px}
+.difer .compara{margin-top:40px}
+.grade3{margin-top:40px}
+@media (max-width:1100px){
+  .passos{grid-template-columns:1fr;gap:0;border-top:1px solid var(--linha)}
+  .passo{display:grid;grid-template-columns:46px 1fr;gap:4px 16px;padding:20px 0;border:0;border-bottom:1px solid var(--linha);border-radius:0;background:none;align-items:start}
+  .passo .n{display:none}
+  .passo .ico{grid-column:1;grid-row:1 / span 2;margin:2px 0 0;width:46px;height:46px}
+  .passo h3{grid-column:2;grid-row:1;font-size:18px;margin-bottom:4px}
+  .passo h3 small{display:inline;margin:0 8px 0 0;font-size:11.5px}
+  .passo p{grid-column:2;grid-row:2;font-size:15px}
+}
+@media (max-width:980px){
+  section{padding:60px 0}
+  .res3{grid-template-columns:1fr;gap:12px;margin-top:30px}
+  .rc{padding:20px 20px;display:grid;grid-template-columns:140px 1fr;gap:4px 18px;align-items:center}
+  .rc .salto{grid-row:1 / span 2;gap:6px}
+  .rc .de{font-size:17px}.rc .para{font-size:32px}.rc .seta{width:18px;height:18px}
+  .caso .rc .leg{margin-top:0;font-size:15px}
+  .caso .rc .ctx{margin-top:0;font-size:13.5px;grid-column:2}
+  .sim{margin-top:12px}
+  .difer{padding-bottom:60px}
+  .sobre .dupla{gap:30px}
+  .sobre .foto{max-width:230px}
+  .final .texto{padding:56px 0 0}
+  .final .lado-form{padding:26px 0 56px}
+}
+@media (max-width:600px){
+  h2{font-size:28px;margin-bottom:16px}
+  .sub{font-size:16.5px}
+  .pre{margin-bottom:16px}
+  /* números da abertura em uma linha */
+  .provas .c{grid-template-columns:repeat(3,1fr);gap:0}
+  .prova,.prova:first-child{border-top:0;border-left:1px solid var(--linha);padding:16px 10px}
+  .prova:first-child{border-left:0;padding-left:0}
+  .prova b{font-size:21px}
+  .prova>span{font-size:11.5px;line-height:1.35;margin-top:5px}
+  /* problema em lista compacta */
+  .grade4{gap:0;margin-top:28px;border-top:1px solid #D9D3C8}
+  .dor{background:none;box-shadow:none;border-radius:0;border-top:0;border-bottom:1px solid #D9D3C8;padding:16px 0;display:grid;grid-template-columns:34px 1fr;gap:2px 12px}
+  .dor .n{grid-row:1 / span 2;padding-top:3px}
+  .dor h3{margin:0;font-size:17px}
+  .dor p{grid-column:2;font-size:14.5px;line-height:1.45}
+  .ponte{margin-top:24px;font-size:15.5px}
+  .res-topo p:not(.pre){font-size:16.5px}
+  .sim{padding:24px 20px;gap:22px}
+  .sim h3{font-size:21px}
+  .sim .campos{gap:12px;margin-top:16px}
+  .sim .res .g{font-size:54px}
+  .sim .res .ano{font-size:15.5px;margin-bottom:16px}
+  .ferr ul{display:flex;flex-wrap:wrap;gap:8px 16px}
+  .ferr li{font-size:13.5px}
+  .ferr svg{width:17px;height:17px}
+  /* frentes sem a lista de itens */
+  .grade3{gap:12px;margin-top:28px}
+  .frente{padding:22px 20px}
+  .frente ul{display:none}
+  .frente h3{font-size:18.5px;margin-bottom:6px}
+  .faixa{padding:22px 20px;margin-top:12px}
+  .difer .compara{gap:12px;margin-top:28px}
+  .pq,.lado{padding:22px 20px}
+  .lado h3{margin-bottom:14px;font-size:17.5px}
+  .lado ul{gap:10px}
+  .lado li{font-size:15px}
+  .sobre .foto{max-width:190px}
+  summary{padding:17px 40px 17px 0;font-size:16.5px}
+  summary::after{top:11px}
+  .duvidas .dupla{gap:22px}
+  .final h2{font-size:27px}
+}
 </style>
 </head>
 <body>
@@ -466,7 +566,7 @@ footer .links a:hover{color:#fff}
     </a>
     <nav aria-label="Seções">
       <a href="#problema">O problema</a>
-      <a href="#caso">Casos reais</a>
+      <a href="#caso">Resultados</a>
       <a href="#metodo">Método</a>
       <a href="#frentes">Como trabalho</a>
       <a href="#sobre">Sobre</a>
@@ -498,7 +598,7 @@ footer .links a:hover{color:#fff}
   <div class="provas">
     <div class="c">
       <div class="prova"><b><em><span data-conta="5500">5.500</span>+</em></b><span>contratos fechados</span></div>
-      <div class="prova"><b><em><span data-conta="7">7</span>x</em></b><span>mais contratos em escritório que implementou o método</span></div>
+      <div class="prova"><b><em><span data-conta="7">7</span>x</em></b><span>mais contratos com o método implementado</span></div>
       <div class="prova"><b><em><span data-conta="800">800</span>+</em></b><span>contratos fechados por ano</span></div>
     </div>
   </div>
@@ -515,19 +615,7 @@ footer .links a:hover{color:#fff}
       <article class="dor rev"><span class="n">03</span><h3>Follow-up que ninguém faz</h3><p>Quem perguntou o valor, ficou de mandar documento ou disse "vou pensar" some, e ninguém retoma.</p></article>
       <article class="dor rev"><span class="n">04</span><h3>Número que ninguém acompanha</h3><p>Sem etapa, responsável e indicador, o escritório não sabe quantos contratos perdeu no mês nem onde.</p></article>
     </div>
-    <div class="perguntas rev">
-      <div>
-        <h3>Antes de investir em mais anúncio, responda <i>quatro perguntas</i></h3>
-        <p>Se alguma resposta for "não sei", o problema provavelmente começa antes do anúncio.</p>
-        <p><a class="lk" href="#autoavaliacao">Responder agora, em 1 minuto</a></p>
-      </div>
-      <ol>
-        <li>Quanto tempo o seu escritório leva para dar a primeira resposta a uma pessoa?</li>
-        <li>Quantos contatos receberam proposta e nunca mais foram procurados?</li>
-        <li>Cada conversa aberta tem um próximo passo com data?</li>
-        <li>Quem acompanha esses números toda semana?</li>
-      </ol>
-    </div>
+    <p class="ponte rev">Quer saber se isso acontece no seu escritório? <a class="lk" href="#autoavaliacao">Responda 6 perguntas, em 1 minuto</a></p>
   </div>
 </section>
 
@@ -546,68 +634,26 @@ footer .links a:hover{color:#fff}
 
 <section class="caso" id="caso">
   <div class="c">
-    <div class="dupla">
-      <div class="rev">
-        <p class="pre">Casos reais</p>
-        <h2>17 anos esperando o cliente entrar pela porta. Em 6 meses, 5 vezes mais contratos.</h2>
-        <p>O escritório era bom e conhecido, mas dependia de quem aparecia na recepção. Montei com esse advogado a estrutura digital e o comercial ao mesmo tempo. Resultado: de 10 para 50 contratos por mês, em média. São 40 contratos a mais todo mês, 480 em um ano.</p>
-        <p>Audiência sem comercial vira mensagem sem resposta. Comercial sem demanda vira equipe esperando o telefone tocar. Quem monta os dois juntos para de depender da sorte.</p>
-      </div>
-      <div class="placar rev">
-        <span class="mult">5x mais contratos</span>
-        <div class="salto">
-          <span class="de">10</span>
-          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-          <span class="para">50</span>
-        </div>
-        <p class="leg">contratos por mês, em média</p>
-        <ul>
-          <li><span>Prazo</span><b>6 meses</b></li>
-          <li><span>Ponto de partida</span><b>Só atendimento presencial</b></li>
-          <li><span>Perfil do advogado</span><b>Mais de 120 mil seguidores, no orgânico</b></li>
-        </ul>
-      </div>
+    <div class="res-topo rev">
+      <p class="pre">Resultados</p>
+      <h2>O que muda quando o atendimento passa a ter processo</h2>
+      <p>Três escritórios, três pontos de partida. Em todos, a equipe e o anúncio continuaram os mesmos. Mudou a forma de atender.</p>
     </div>
-    <div class="casos2">
-      <article class="placar cx rev">
-        <span class="mult">5,5x em duas semanas</span>
-        <p class="et">Previdenciário · uma atendente</p>
-        <h3>Sem audiência, sem equipe grande. Bastaram dois treinos.</h3>
-        <p class="ctx">O lead chegava, recebia um formulário de seis perguntas e sumia. Em dois encontros, a mesma atendente passou a abrir a conversa do jeito certo, ligar quatro vezes mais e mostrar o valor antes de falar de preço. Tudo medido nas conversas reais, antes e depois.</p>
-        <div class="salto" role="img" aria-label="De 14% para 77%">
-          <span class="de">14%</span>
-          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-          <span class="para">77%</span>
-        </div>
-        <p class="leg">primeira mensagem dentro do padrão</p>
-        <ul>
-          <li><span>Ligações para lead, por semana</span><b class="ad" aria-label="de 3 para 13"><s>3</s><u>→</u>13</b></li>
-          <li><span>Valor do serviço apresentado antes do preço</span><b class="ad" aria-label="de 50% para 94%"><s>50%</s><u>→</u>94%</b></li>
-          <li><span>Perguntas de qualificação feitas</span><b class="ad" aria-label="de 44% para 79%"><s>44%</s><u>→</u>79%</b></li>
-          <li><span>Formulário de 5 ou 6 perguntas de uma vez</span><b>Eliminado</b></li>
-          <li><span>Base da medição</span><b>Mais de 100 conversas por medição</b></li>
-        </ul>
-        <p class="obs">Não troquei a equipe nem aumentei o anúncio. Mudou só a forma de atender. É esse comportamento que vem antes do contrato assinado.</p>
+    <div class="res3">
+      <article class="rc rev">
+        <div class="salto"><span class="de">10</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span class="para">50</span></div>
+        <p class="leg">contratos por mês, em 6 meses</p>
+        <p class="ctx">Escritório de 17 anos que só atendia quem entrava pela porta.</p>
       </article>
-      <article class="placar cx rev">
-        <span class="mult">20 contratos no 1º mês</span>
-        <p class="et">Auxílio-acidente · dois atendentes</p>
-        <h3>De semana sem nenhum contrato a 20 contratos no mês</h3>
-        <p class="ctx">O anúncio trazia lead todo dia e a semana fechava zerada. Com funil, script e resposta em minutos, os mesmos dois atendentes fecharam 20 contratos no primeiro mês medido.</p>
-        <div class="salto" role="img" aria-label="De 0% para 5,7%">
-          <span class="de">0%</span>
-          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-          <span class="para">5,7%</span>
-        </div>
-        <p class="leg">conversão semanal</p>
-        <ul>
-          <li><span>Contratos no primeiro mês medido</span><b class="ad">20</b></li>
-          <li><span>Leads no mesmo mês</span><b class="ad">509</b></li>
-          <li><span>Conversão do mês</span><b class="ad">3,9%</b></li>
-          <li><span>Primeira resposta no expediente, mediana</span><b>1 a 4 minutos</b></li>
-          <li><span>Base da medição</span><b>CRM do escritório</b></li>
-        </ul>
-        <p class="obs">Mesma equipe de antes. O que mudou foi o funil, o roteiro e a velocidade da resposta.</p>
+      <article class="rc rev">
+        <div class="salto"><span class="de">14%</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span class="para">77%</span></div>
+        <p class="leg">das primeiras mensagens no padrão, em duas semanas</p>
+        <p class="ctx">Previdenciário, uma atendente e dois treinos.</p>
+      </article>
+      <article class="rc rev">
+        <div class="salto"><span class="para">20</span></div>
+        <p class="leg">contratos no primeiro mês medido</p>
+        <p class="ctx">Auxílio-acidente, dois atendentes, a mesma equipe de antes.</p>
       </article>
     </div>
     <div class="sim rev" id="simulador">
@@ -630,7 +676,7 @@ footer .links a:hover{color:#fff}
         <p class="micro">Simulação feita com os números que você digitou. Não é promessa de resultado.</p>
       </div>
     </div>
-    <p class="nota aviso rev">Resultados medidos nas conversas e no CRM de cada escritório, no período indicado. Cada escritório parte de um ponto diferente. Não são promessa de resultado.</p>
+    <p class="nota aviso rev">Números medidos nas conversas e no CRM de cada escritório, no período indicado. Não são promessa de resultado.</p>
   </div>
 </section>
 
@@ -638,35 +684,13 @@ footer .links a:hover{color:#fff}
   <div class="c">
     <p class="pre rev">Método</p>
     <h2 class="rev">Da primeira mensagem ao <i>contrato assinado</i></h2>
-    <p class="sub rev">Esse resultado não veio de talento isolado. Veio de processo que a equipe consegue repetir todos os dias, montado em cinco etapas.</p>
+    <p class="sub rev">Resultado assim não vem de talento isolado. Vem de processo que a equipe repete todos os dias, montado em cinco etapas.</p>
     <div class="passos">
-      <div class="passo rev"><span class="n">01</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9M8 12.5v-2M10.5 12.5v-4.5M13 12.5v-3"/></svg></span><h3><small>Etapa 1</small>Diagnóstico do atendimento</h3><p>Leio as conversas reais do escritório e meço onde os contatos param e por quê: tempo de resposta, condução, proposta e retomada.</p></div>
-      <div class="passo rev"><span class="n">02</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.6V19l-4 1.5v-7.9L3.5 5Z"/></svg></span><h3><small>Etapa 2</small>Funil e CRM</h3><p>Cada oportunidade passa a ter etapa, responsável e próximo passo com data. Nada fica solto no WhatsApp.</p></div>
-      <div class="passo rev"><span class="n">03</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6V3.5Z"/><path d="M14.5 3.5V8H19M9 12.5h7M9 16h4.5"/></svg></span><h3><small>Etapa 3</small>Scripts de atendimento</h3><p>Roteiros de abordagem, qualificação, fechamento e follow-up, escritos para a área e para o perfil de cliente do seu escritório.</p></div>
-      <div class="passo rev"><span class="n">04</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5M15.6 5.1a3.2 3.2 0 0 1 0 5.8M17.6 14.5c2 .8 3.4 2.6 3.4 5"/></svg></span><h3><small>Etapa 4</small>Treinamento da equipe</h3><p>Treino com base em conversas reais, até a equipe conduzir o atendimento do começo ao fim sem depender do sócio.</p></div>
-      <div class="passo rev"><span class="n">05</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 3.5v17h17"/><path d="m7 15.5 4-4.5 3 2.5 5.5-6.5M15.5 7h4v4"/></svg></span><h3><small>Etapa 5</small>Acompanhamento de indicadores</h3><p>Depois de implantado, acompanho os números e ajusto o que trava, para o resultado se manter.</p></div>
-    </div>
-    <div class="compara rev">
-      <div class="lado antes">
-        <h3>Sem processo</h3>
-        <ul>
-          <li>Cada pessoa atende do seu jeito</li>
-          <li>O contato espera horas pela primeira resposta</li>
-          <li>Quem disse "vou pensar" nunca mais é procurado</li>
-          <li>O fechamento depende do sócio</li>
-          <li>Ninguém sabe quantos contatos viraram contrato</li>
-        </ul>
-      </div>
-      <div class="lado depois">
-        <h3>Com o comercial implementado</h3>
-        <ul>
-          <li>A equipe segue o mesmo roteiro, escrito para a área</li>
-          <li>A primeira resposta sai rápido e já conduz a conversa</li>
-          <li>Toda conversa parada tem retomada com data e responsável</li>
-          <li>A equipe leva o contato até a assinatura</li>
-          <li>Os números do funil são acompanhados de perto</li>
-        </ul>
-      </div>
+      <div class="passo rev"><span class="n">01</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9M8 12.5v-2M10.5 12.5v-4.5M13 12.5v-3"/></svg></span><h3><small>Etapa 1</small>Diagnóstico do atendimento</h3><p>Leio as conversas reais e meço onde os contatos param e por quê.</p></div>
+      <div class="passo rev"><span class="n">02</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.6V19l-4 1.5v-7.9L3.5 5Z"/></svg></span><h3><small>Etapa 2</small>Funil e CRM</h3><p>Cada contato ganha etapa, responsável e próximo passo com data.</p></div>
+      <div class="passo rev"><span class="n">03</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6V3.5Z"/><path d="M14.5 3.5V8H19M9 12.5h7M9 16h4.5"/></svg></span><h3><small>Etapa 3</small>Scripts de atendimento</h3><p>Roteiros de abordagem, qualificação, fechamento e follow-up, escritos para a sua área.</p></div>
+      <div class="passo rev"><span class="n">04</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5M15.6 5.1a3.2 3.2 0 0 1 0 5.8M17.6 14.5c2 .8 3.4 2.6 3.4 5"/></svg></span><h3><small>Etapa 4</small>Treinamento da equipe</h3><p>Treino em cima das conversas reais, até a equipe conduzir sem depender do sócio.</p></div>
+      <div class="passo rev"><span class="n">05</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 3.5v17h17"/><path d="m7 15.5 4-4.5 3 2.5 5.5-6.5M15.5 7h4v4"/></svg></span><h3><small>Etapa 5</small>Acompanhamento de indicadores</h3><p>Acompanho os números e ajusto o que trava, para o resultado se manter.</p></div>
     </div>
   </div>
 </section>
@@ -726,18 +750,16 @@ footer .links a:hover{color:#fff}
         <h3>Curso gravado ou agência de tráfego</h3>
         <ul>
           <li>Ninguém olha a conversa do seu atendimento</li>
-          <li>O conteúdo é igual para todo mundo</li>
+          <li>Conteúdo e roteiro iguais para todo mundo</li>
           <li>Entrega o lead e para aí</li>
           <li>O atendimento não é medido</li>
-          <li>Termina quando o curso acaba</li>
         </ul>
       </div>
       <div class="lado depois">
         <h3>Implementação comercial comigo</h3>
         <ul>
           <li>Leio as conversas reais do seu escritório</li>
-          <li>Escrevo o roteiro para a sua área</li>
-          <li>Treino a equipe em cima das conversas dela</li>
+          <li>Escrevo o roteiro e treino a sua equipe</li>
           <li>Meço antes e depois, por atendente</li>
           <li>Fico até a equipe executar</li>
         </ul>
@@ -745,13 +767,6 @@ footer .links a:hover{color:#fff}
     </div>
   </div>
 </section>
-
-<div class="letreiro" role="img" aria-label="Áreas atendidas: Previdenciário, Trabalhista, Família, Cível, Consumidor e Empresarial">
-  <div class="trilha" aria-hidden="true">
-    <ul><li>Previdenciário</li><li>Trabalhista</li><li>Família</li><li>Cível</li><li>Consumidor</li><li>Empresarial</li></ul>
-    <ul><li>Previdenciário</li><li>Trabalhista</li><li>Família</li><li>Cível</li><li>Consumidor</li><li>Empresarial</li></ul>
-  </div>
-</div>
 
 <section class="sobre" id="sobre">
   <div class="c">
@@ -762,48 +777,11 @@ footer .links a:hover{color:#fff}
     <div class="rev">
       <p class="pre">Sobre</p>
       <h2>Advogado que vive o <i>comercial</i> por dentro</h2>
-      <p>Sou <b>Brunno Silva</b>, advogado e implementador comercial. Atuo como gerente comercial em grandes escritórios de advocacia e estruturo o comercial de escritórios de todo o Brasil que querem transformar procura em contrato assinado.</p>
+      <p>Sou <b>Brunno Silva</b>, advogado e implementador comercial. Atuo como gerente comercial em grandes escritórios de advocacia e estruturo o comercial de escritórios de todo o Brasil.</p>
       <p>Mais de <b>5.500 contratos fechados</b> me ensinaram que escritório raramente perde cliente por falta de conhecimento jurídico. Perde na demora para responder, na conversa sem condução e no follow-up que ninguém faz.</p>
-      <p>Meu trabalho acontece dentro da operação: leio as conversas, ouço os áudios, acompanho a equipe e ajusto o roteiro até o atendimento funcionar sem depender do sócio. Já fiz isso em escritórios de portes e áreas diferentes, do previdenciário ao empresarial.</p>
-      <p>E, por ser advogado, monto tudo com atenção às regras de publicidade da OAB e falando a língua de quem está do outro lado da mesa. <b>Não entrego um manual e vou embora: fico até a equipe executar.</b></p>
+      <p>Meu trabalho acontece dentro da operação: leio as conversas, acompanho a equipe e ajusto o roteiro. <b>Não entrego um manual e vou embora: fico até a equipe executar.</b></p>
     </div>
   </div>
-  <div class="frase rev">
-    <figure>
-      <blockquote><p>Seu escritório não perde contrato por falta de Direito. <em>Perde no atendimento.</em></p></blockquote>
-      <figcaption class="ass"><cite>Brunno Silva</cite></figcaption>
-    </figure>
-    <ul class="nums">
-      <li><b>5.500+</b><span>contratos fechados</span></li>
-      <li><b>5x</b><span>mais contratos em 6 meses</span></li>
-      <li><b>5,5x</b><span>mais atendimentos no padrão em duas semanas</span></li>
-    </ul>
-  </div>
-  </div>
-</section>
-
-<section class="claro pq-sec" id="para-quem">
-  <div class="c">
-    <p class="pre rev">Para quem é</p>
-    <h2 class="rev">O diagnóstico rende mais para <i>quem já recebe contato</i></h2>
-    <div class="paraquem">
-      <div class="pq serve rev">
-        <h3>Faz sentido se o seu escritório</h3>
-        <ul>
-          <li>Já recebe contatos por anúncio, indicação ou redes sociais</li>
-          <li>Tem alguém atendendo pelo WhatsApp, mesmo que seja o próprio sócio</li>
-          <li>Quer fechar mais contratos com os contatos que já chegam</li>
-        </ul>
-      </div>
-      <div class="pq nao rev">
-        <h3>Não é o momento se</h3>
-        <ul>
-          <li>O escritório ainda não recebe nenhum contato</li>
-          <li>A ideia é só comprar mais anúncio, sem mexer no atendimento</li>
-          <li>Ninguém do escritório pode participar da conversa</li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -815,9 +793,13 @@ footer .links a:hover{color:#fff}
       <p class="sub">Não achou a sua dúvida? Me chame no WhatsApp e eu respondo.</p>
     </div>
     <div class="rev">
-      <details open>
+      <details>
         <summary>Por onde o trabalho começa?</summary>
         <p>Por uma conversa de 20 minutos, sem custo. Você me conta como o contato chega e quem atende, eu olho como o atendimento acontece hoje e aponto três pontos de melhora. Não levo apresentação pronta nem pacote para empurrar: antes de propor qualquer coisa, preciso entender onde o seu escritório está perdendo contrato. Se depois fizer sentido seguirmos juntos, ótimo. Se não fizer, os três pontos ficam com você.</p>
+      </details>
+      <details>
+        <summary>Para quem faz sentido, e para quem não faz?</summary>
+        <p>Faz sentido para o escritório que já recebe contato, por anúncio, indicação ou rede social, tem alguém atendendo pelo WhatsApp (mesmo que seja o sócio) e quer fechar mais com os contatos que já chegam. Não é o momento se o escritório ainda não recebe nenhum contato, ou se a ideia é só comprar mais anúncio sem mexer no atendimento.</p>
       </details>
       <details>
         <summary>Meu escritório é pequeno. Serve para mim?</summary>
@@ -829,11 +811,7 @@ footer .links a:hover{color:#fff}
       </details>
       <details>
         <summary>Em quanto tempo aparece resultado?</summary>
-        <p>Depende do ponto de partida, e eu prefiro dizer isso a prometer prazo. Os primeiros ajustes são os mais simples: responder mais rápido e retomar quem ficou sem resposta. A mudança maior, com a equipe conduzindo sozinha do primeiro contato à assinatura, se constrói ao longo de meses. No primeiro caso que mostrei acima, foram seis.</p>
-      </details>
-      <details>
-        <summary>Isso é consultoria, treinamento ou terceirização?</summary>
-        <p>É implementação. Consultoria costuma entregar um relatório e ir embora, e treinamento solto se perde quando a rotina aperta. Eu monto o processo dentro do seu escritório, treino quem atende e acompanho até a equipe executar. Para quem não quer montar equipe, existe também a opção de um time dedicado cuidar do atendimento e do fechamento.</p>
+        <p>Depende do ponto de partida, e eu prefiro dizer isso a prometer prazo. Os primeiros ajustes são os mais simples: responder mais rápido e retomar quem ficou sem resposta. A mudança maior, com a equipe conduzindo sozinha do primeiro contato à assinatura, se constrói ao longo de meses. No escritório que foi de 10 para 50 contratos por mês, foram seis meses.</p>
       </details>
       <details>
         <summary>Quanto custa?</summary>
@@ -842,10 +820,6 @@ footer .links a:hover{color:#fff}
       <details>
         <summary>Você atende só a área previdenciária?</summary>
         <p>Não. O previdenciário é a área em que mais atuo, mas o método vale para toda área em que a pessoa chega com um problema e precisa decidir em quem confiar: trabalhista, família, empresarial, tributário. O que muda é o roteiro. A conversa com uma mãe que busca um benefício não é a mesma de um empresário com passivo tributário, e por isso cada script é escrito para a área e para o cliente do seu escritório.</p>
-      </details>
-      <details>
-        <summary>Preciso trocar o sistema que o escritório já usa?</summary>
-        <p>Não. Se o escritório já tem um CRM e a equipe está acostumada, eu organizo o funil dentro dele. Se hoje tudo acontece direto no WhatsApp, sem controle, aí eu indico e configuro uma ferramenta de CRM. O sistema é o de menos. O que muda o resultado é cada conversa ter etapa, responsável e próximo passo com data.</p>
       </details>
       <details>
         <summary>Isso respeita as regras de publicidade da OAB?</summary>
