@@ -260,6 +260,9 @@ h1{font-size:clamp(36px,5.2vw,62px);font-weight:900;margin-bottom:24px}
 .quiz .pe{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:13.5px;color:var(--cinza2)}
 .quiz .volta{font:inherit;font-size:14px;font-weight:600;color:var(--cinza);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .quiz .volta:hover{color:#fff}
+.quiz .nota-zap{font-size:13.5px;color:var(--cinza2);margin:12px 0 0}
+.quiz .pe-fim{justify-content:flex-start;padding-top:26px}
+.quiz .pe-fim .volta{font-size:13px;font-weight:500;color:var(--cinza2)}
 .quiz .volta[hidden]{display:none}
 .quiz .selo-f{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:99px;background:rgba(200,16,46,.2);color:#FF8093;margin-bottom:18px}
 .quiz .res-t{color:var(--cinza);font-size:16.5px;margin-bottom:26px}
@@ -427,6 +430,7 @@ footer .links a:hover{color:#fff}
   .quiz{padding:26px 20px 20px;min-height:500px}
   .quiz h3{font-size:20px}
   .quiz .bt{align-self:stretch;justify-content:center}
+  .quiz .bt{text-align:center}.quiz .nota-zap{text-align:center}.quiz .pe-fim{justify-content:center}
   .form{padding:26px 20px 24px}
   header .bt{padding:10px 11px;font-size:12.5px}
   header .c{gap:10px}
@@ -1022,8 +1026,8 @@ document.querySelectorAll(".rev").forEach(el => io.observe(el));
      o: [["Sei o número", 0], ["Tenho uma ideia", 1], ["Não sei", 2]]}
   ];
   const FAIXAS = {
-    baixo: {selo: "Risco baixo", t: "O básico do seu atendimento está de pé",
-      txt: v => "Pelas suas respostas, o escritório responde, retoma e acompanha número. " + (v ? "O ponto de atenção está " + v + ". " : "Nenhuma resposta acendeu alerta. ") + "Daqui para a frente, o ganho aparece no detalhe das conversas reais."},
+    baixo: {selo: "Risco baixo", t: "O básico está de pé. Falta conferir na prática", bt: "Quero conferir nas conversas reais",
+      txt: v => "Pelas suas respostas, o escritório responde, retoma e acompanha número. " + (v ? "O ponto de atenção está " + v + ". " : "Nenhuma resposta acendeu alerta. ") + "Só que aqui você respondeu o que acredita que acontece. O diagnóstico lê as conversas reais e mostra se a equipe faz isso em todo atendimento, e quanto contrato ainda dá para tirar dos mesmos leads."},
     medio: {selo: "Risco médio", t: "Tem contrato escapando em alguns pontos",
       txt: v => "Parte do seu atendimento segue processo e parte depende de quem atendeu. O vazamento provável está " + v + ". São ajustes de rotina, e as conversas reais mostram por qual começar."},
     alto: {selo: "Risco alto", t: "O contrato está escapando no atendimento",
@@ -1055,8 +1059,9 @@ document.querySelectorAll(".rev").forEach(el => io.observe(el));
       '<span class="selo-f">' + F.selo + '</span>' +
       '<h3 tabindex="-1">' + F.t + '</h3>' +
       '<p class="res-t">' + esc(F.txt(vaz)) + '</p>' +
-      '<a class="bt bt-v" id="quiz-zap" target="_blank" rel="noopener" href="' + zapUrl(linhas.join("\n")) + '">Quero o meu diagnóstico</a>' +
-      '<div class="pe"><button type="button" class="volta">Refazer</button><span>Abre o WhatsApp com o seu resultado na mensagem.</span></div>';
+      '<a class="bt bt-v" id="quiz-zap" target="_blank" rel="noopener" href="' + zapUrl(linhas.join("\n")) + '">' + (F.bt || "Quero o meu diagnóstico") + '</a>' +
+      '<p class="nota-zap">Abre o WhatsApp com o seu resultado na mensagem.</p>' +
+      '<div class="pe pe-fim"><button type="button" class="volta">Refazer a autoavaliação</button></div>';
     cx.dataset.faixa = faixa;
     foco();
     medir("autoavaliacao_resultado", {faixa: faixa, pontos: pontos});
