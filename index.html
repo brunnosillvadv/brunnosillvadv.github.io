@@ -27,17 +27,16 @@ window.gtag = function(){ window.dataLayer.push(arguments); };
 window.gtag("js", new Date());
 window.gtag("config", GA_ID);
 (function(){
-  var feito = false, evs = ["pointerdown", "keydown", "touchstart", "scroll"];
+  var feito = false;
   function carregar(){
     if (feito) return; feito = true;
-    evs.forEach(function(e){ window.removeEventListener(e, carregar, {passive: true}); });
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
     document.head.appendChild(s);
   }
-  evs.forEach(function(e){ window.addEventListener(e, carregar, {passive: true}); });
-  window.addEventListener("load", function(){ setTimeout(carregar, 6000); });
+  document.addEventListener("click", carregar, {once: true});
+  window.addEventListener("load", function(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(carregar); }, 5000); });
 })();
 function medir(evento, params) {
   try {
@@ -615,8 +614,6 @@ html:not(.js-anim) .rc .barra i{width:var(--w)}
 @media (max-width:860px){
   .rc .barras{grid-column:1 / -1;width:100%;margin-top:6px}
 }
-/* celular: monta as seções de baixo aos poucos (26/12/2026) */
-html.adiar main>:nth-child(n+2),html.adiar footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
 /* captura do kit (26/12/2026) */
 .kit{padding:56px 0;background:var(--escuro);border-top:1px solid var(--linha)}
 .kit-caixa{display:grid;grid-template-columns:1fr minmax(0,420px);gap:40px;align-items:center}
@@ -661,28 +658,19 @@ html.adiar main>:nth-child(n+2),html.adiar footer{content-visibility:auto;contai
   .tese .bt{width:100%;justify-content:center;text-align:center;padding-left:14px;padding-right:14px}
 }
 .kit-nota a,.form .micro a{text-decoration:underline}
+/* celular e toque: nada atrasa o conteúdo nem a rolagem (26/12/2026) */
+@media (max-width:860px),(pointer:coarse){
+  html{scroll-behavior:auto}
+  .rev,.rev.on,.area.rev{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0s!important}
+  header{backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+  header .c,header.enc .c{transition:none}
+  .prog{display:none}
+  header{background:var(--escuro)}
+  .hero .texto>*{animation:none!important}
+  .zap-fixo::before{display:none}
+  .provas{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
 </style>
-<script>
-/* Só no celular: a primeira tela sai antes; o resto é montado em fatias após o carregamento, ou de uma vez se a pessoa tocar num link interno */
-(function () {
-  var d = document.documentElement;
-  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches || location.hash || !(window.CSS && CSS.supports && CSS.supports("content-visibility", "auto"))) return;
-  d.classList.add("adiar");
-  function tudo() { if (!d.classList.contains("adiar")) return; d.classList.remove("adiar"); window.dispatchEvent(new Event("resize")); }
-  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"],button')) tudo(); }, true);
-  window.addEventListener("hashchange", tudo);
-  window.addEventListener("load", function () {
-    var fila = Array.prototype.slice.call(document.querySelectorAll("main>:nth-child(n+2),footer"));
-    (function proxima() {
-      if (!d.classList.contains("adiar")) return;
-      var el = fila.shift();
-      if (!el) return tudo();
-      el.style.contentVisibility = "visible";
-      setTimeout(proxima, 90);
-    })();
-  });
-})();
-</script>
 </head>
 <body>
 
@@ -1293,7 +1281,7 @@ document.querySelectorAll(".rev").forEach(el => io.observe(el));
       if (h) h.classList.toggle("enc", y > 40);
       barra.style.transform = "scaleX(" + (tot > 0 ? Math.min(1, y / tot) : 0) + ")";
       if (foto && !reduz && y < 900 && window.innerWidth > 980) foto.style.setProperty("--py", Math.min(36, y * 0.045).toFixed(1) + "px");
-      if (passos && !document.documentElement.classList.contains("adiar")) {
+      if (passos && window.innerWidth > 1100) {
         var r = passos.getBoundingClientRect(), alvo = vh * 0.72;
         var pr = Math.max(0, Math.min(1, (alvo - r.top) / Math.max(1, r.height)));
         if (window.innerWidth > 1100) passos.style.setProperty("--prog", pr.toFixed(3));

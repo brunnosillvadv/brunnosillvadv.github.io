@@ -27,17 +27,16 @@ window.gtag = function(){ window.dataLayer.push(arguments); };
 window.gtag("js", new Date());
 window.gtag("config", GA_ID);
 (function(){
-  var feito = false, evs = ["pointerdown", "keydown", "touchstart", "scroll"];
+  var feito = false;
   function carregar(){
     if (feito) return; feito = true;
-    evs.forEach(function(e){ window.removeEventListener(e, carregar, {passive: true}); });
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
     document.head.appendChild(s);
   }
-  evs.forEach(function(e){ window.addEventListener(e, carregar, {passive: true}); });
-  window.addEventListener("load", function(){ setTimeout(carregar, 6000); });
+  document.addEventListener("click", carregar, {once: true});
+  window.addEventListener("load", function(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(carregar); }, 5000); });
 })();
 function medir(evento, params) {
   try {
@@ -296,6 +295,19 @@ footer{border-top:1px solid var(--linha);padding:30px 0 34px;font-size:13.5px;co
 .logo .nb{font-size:20px}.logo .nb em{font-size:23px}
 @media(max-width:560px){.logo .nw small{display:none}.logo .nb{font-size:17px;gap:4px}.logo .nb em{font-size:20px}.logo .bs{font-size:22px}.logo{gap:9px}}
 @media(max-width:560px){.logo .nw{gap:4px}.logo .nw small{display:block;font-size:7.5px;letter-spacing:.1em}}
+/* celular e toque: nada atrasa o conteúdo nem a rolagem (26/12/2026) */
+@media (max-width:860px),(pointer:coarse){
+  html{scroll-behavior:auto}
+  .rev,.rev.on,.area.rev{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0s!important}
+  header{backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+  header .c,header.enc .c{transition:none}
+  .prog{display:none}
+  header{background:var(--escuro)}
+  header.enc .c{height:64px}
+  .hero .texto>*{animation:none!important}
+  .zap-fixo::before{display:none}
+  .provas{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
 </style>
 </head>
 <body>
