@@ -568,7 +568,106 @@ section{padding:84px 0}
   .duvidas .dupla{gap:22px}
   .final h2{font-size:27px}
 }
+
+/* === ANIMAÇÕES (26/12/2026) — para reverter, apagar este bloco, o bloco .duelo do HTML e o script final === */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--vermelho),var(--vermelho-claro));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+header{transition:box-shadow .28s ease,background .28s ease}
+header .c{transition:height .28s ease}
+header.enc{box-shadow:0 10px 26px rgba(0,0,0,.4);background:rgba(15,15,18,.94)}
+header.enc .c{height:60px}
+.hero .foto{translate:0 var(--py,0px);will-change:translate}
+.bt{position:relative;overflow:hidden}
+.bt::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.2) 48%,transparent 64%);translate:-130% 0;transition:translate .75s ease;pointer-events:none}
+.bt:hover::after{translate:130% 0}
+.dor{transition:opacity .6s ease,transform .6s ease,translate .3s ease,box-shadow .3s ease}
+.dor:hover{translate:0 -5px;box-shadow:0 18px 40px rgba(200,16,46,.16)}
+.rc{transition:opacity .6s ease,transform .6s ease,translate .3s ease,box-shadow .3s ease}
+.rc:hover{translate:0 -4px;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(232,54,79,.35)}
+.passo .ico{transition:border-color .4s,box-shadow .4s,background .4s}
+/* duelo de atendimento (exemplo ilustrativo) */
+.duelo{margin-top:46px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.zap{background:var(--escuro2);color:var(--branco);border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(23,23,28,.18);display:flex;flex-direction:column}
+.zap-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--linha);background:var(--escuro3)}
+.zap-topo b{font-size:15px;font-weight:800;letter-spacing:.01em}
+.zap-topo span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap}
+.zap-a .zap-topo span{background:rgba(232,54,79,.16);color:#FF8A9B}
+.zap-b .zap-topo span{background:rgba(37,211,102,.16);color:#5BE08D}
+.zap-corpo{padding:22px 18px;display:flex;flex-direction:column;gap:11px;flex:1;min-height:318px}
+.zap .m{max-width:84%;font-size:15px;line-height:1.42;padding:10px 14px;border-radius:14px;margin:0}
+.zap .m.lead{align-self:flex-start;background:#2C2C35;border-bottom-left-radius:4px}
+.zap .m.esc{align-self:flex-end;background:var(--vermelho);color:#fff;border-bottom-right-radius:4px}
+.zap .m.tempo{align-self:center;background:none;max-width:100%;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza2);padding:2px 0}
+.zap-fim{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid var(--linha);font-size:14.5px;font-weight:800;margin:0}
+.zap-fim::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background-position:center;background-repeat:no-repeat;background-size:12px}
+.zap-a .zap-fim{color:#FF8A9B}
+.zap-a .zap-fim::before{background-color:rgba(232,54,79,.2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A9B' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E")}
+.zap-b .zap-fim{color:#5BE08D}
+.zap-b .zap-fim::before{background-color:rgba(37,211,102,.2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235BE08D' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.duelo-nota{grid-column:1 / -1;font-size:13.5px;color:var(--tinta2);margin:-4px 0 0}
+/* barras dos resultados */
+.rc .barras{margin-top:22px;display:grid;gap:9px}
+.rc .barra{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza2)}
+.rc .barra .tr{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.rc .barra i{display:block;height:100%;width:0;border-radius:inherit;background:var(--cinza2);transition:width 1.5s cubic-bezier(.2,.7,.2,1) .35s}
+.rc .barra.v i{background:linear-gradient(90deg,var(--vermelho),var(--vermelho-claro))}
+.rc.on .barra i{width:var(--w)}
+html:not(.js-anim) .rc .barra i{width:var(--w)}
+/* linha do método (computador) */
+@media (min-width:1101px){
+  .passos{position:relative}
+  .passos::before,.passos::after{content:"";position:absolute;left:0;right:0;top:-20px;height:3px;border-radius:3px;background:var(--linha)}
+  .passos::after{background:linear-gradient(90deg,var(--vermelho),var(--vermelho-claro));transform-origin:0 50%;transform:scaleX(var(--prog,0));transition:transform .15s linear}
+  .passo.ativo{border-color:rgba(232,54,79,.55)}
+}
+.passo.ativo .ico{border-color:var(--vermelho-claro);box-shadow:0 0 0 5px rgba(200,16,46,.16);background:#26151A}
+.passo.ativo .n{color:var(--vermelho-claro)}
+.zap-fixo{overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes subir{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes msg{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes onda{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.7);opacity:0}}
+  .hero .texto>*{animation:subir .65s cubic-bezier(.2,.7,.2,1) both}
+  .hero .texto>.pre{animation-delay:0s}.hero .texto>h1{animation-delay:.08s}.hero .texto>.sub{animation-delay:.2s}.hero .texto>.acoes{animation-delay:.32s}.hero .texto>.micro{animation-delay:.42s}.hero .texto>.micro+.micro{animation-delay:.5s}
+  .zap-fixo::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;opacity:0;animation:onda 4.8s ease-out 3.5s infinite;pointer-events:none}
+  html.js-anim .duelo .m,html.js-anim .duelo .zap-fim{opacity:0}
+  html.js-anim .duelo.on .m,html.js-anim .duelo.on .zap-fim{animation:msg .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--t,0s)}
+}
+@media (prefers-reduced-motion:reduce){.prog{display:none}.hero .foto{translate:none}.rc .barra i{transition:none;width:var(--w)}}
+@media (max-width:860px){.duelo{grid-template-columns:1fr;gap:20px}.zap-corpo{min-height:0}.zap .m{max-width:90%}}
+@media (max-width:700px){header.enc .c{height:56px}}
+@media (max-width:860px){
+  .duelo{grid-template-columns:86% 86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:32px;padding-bottom:4px}
+  .duelo::-webkit-scrollbar{display:none}
+  .zap{scroll-snap-align:start}
+  .zap-b{scroll-snap-align:end}
+  .duelo-nota{position:sticky;left:0;width:calc(100vw - 40px);margin:0}
+  .duelo-nota::before{content:"Arraste para o lado e compare. ";font-weight:800;color:var(--vermelho)}
+  .rc .barras{grid-column:1 / -1;width:100%;margin-top:6px}
+}
+/* celular: monta as seções de baixo aos poucos (26/12/2026) */
+html.adiar main>:nth-child(n+2),html.adiar footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
 </style>
+<script>
+/* Só no celular: a primeira tela sai antes; o resto é montado em fatias após o carregamento, ou de uma vez se a pessoa tocar num link interno */
+(function () {
+  var d = document.documentElement;
+  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches || location.hash || !(window.CSS && CSS.supports && CSS.supports("content-visibility", "auto"))) return;
+  d.classList.add("adiar");
+  function tudo() { if (!d.classList.contains("adiar")) return; d.classList.remove("adiar"); window.dispatchEvent(new Event("resize")); }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"],button')) tudo(); }, true);
+  window.addEventListener("hashchange", tudo);
+  window.addEventListener("load", function () {
+    var fila = Array.prototype.slice.call(document.querySelectorAll("main>:nth-child(n+2),footer"));
+    (function proxima() {
+      if (!d.classList.contains("adiar")) return;
+      var el = fila.shift();
+      if (!el) return tudo();
+      el.style.contentVisibility = "visible";
+      setTimeout(proxima, 90);
+    })();
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -622,6 +721,30 @@ section{padding:84px 0}
     <p class="pre rev">O problema</p>
     <h2 class="rev">O contrato se perde <i>antes</i> de chegar ao advogado</h2>
     <p class="sub rev">A maioria dos escritórios acha que precisa de mais contatos. Quase sempre, o vazamento está no caminho entre a primeira mensagem e a assinatura.</p>
+    <div class="duelo rev" id="duelo" role="group" aria-label="Exemplo ilustrativo: a mesma mensagem em dois escritórios">
+      <div class="zap zap-a">
+        <div class="zap-topo"><b>Escritório A</b><span>responde em 3 horas</span></div>
+        <div class="zap-corpo">
+          <p class="m lead" style="--t:.2s">Olá, o INSS negou meu auxílio. Vocês cuidam disso?</p>
+          <p class="m tempo" style="--t:1.1s">3 horas depois</p>
+          <p class="m esc" style="--t:2s">Boa tarde. Sim. Envie seus documentos.</p>
+          <p class="m lead" style="--t:3.2s">Já fechei com outro escritório, obrigado.</p>
+        </div>
+        <p class="zap-fim" style="--t:4.1s">Contato perdido</p>
+      </div>
+      <div class="zap zap-b">
+        <div class="zap-topo"><b>Escritório B</b><span>responde em 5 minutos</span></div>
+        <div class="zap-corpo">
+          <p class="m lead" style="--t:.2s">Olá, o INSS negou meu auxílio. Vocês cuidam disso?</p>
+          <p class="m esc" style="--t:1.1s">Oi! Sinto muito por isso. Me conta em uma frase qual foi o motivo da negativa?</p>
+          <p class="m lead" style="--t:2.2s">Disseram que não tenho incapacidade.</p>
+          <p class="m esc" style="--t:3.2s">Entendi, isso tem caminho. Posso te ligar hoje às 15h para explicar os próximos passos?</p>
+          <p class="m lead" style="--t:4.1s">Pode sim.</p>
+        </div>
+        <p class="zap-fim" style="--t:4.9s">Reunião marcada</p>
+      </div>
+      <p class="duelo-nota">Exemplo ilustrativo da mesma mensagem em dois escritórios. Não é um caso real nem promessa de resultado.</p>
+    </div>
     <div class="grade4">
       <article class="dor rev"><span class="n">01</span><h3>Demora na primeira resposta</h3><p>A pessoa chama três escritórios ao mesmo tempo. Quem responde primeiro, e bem, conduz a conversa.</p></article>
       <article class="dor rev"><span class="n">02</span><h3>Conversa sem condução</h3><p>O atendimento responde o que foi perguntado e para. Ninguém qualifica, ninguém leva para o próximo passo.</p></article>
@@ -1121,6 +1244,52 @@ document.querySelectorAll(".rev").forEach(el => io.observe(el));
 (function(){var z=document.querySelector(".zap-fixo"),h=document.querySelector(".hero");if(!z)return;
   if(!h||!("IntersectionObserver" in window)){z.classList.add("on");return;}
   new IntersectionObserver(function(e){z.classList.toggle("on",!e[0].isIntersecting);},{threshold:0.15}).observe(h);})();
+</script>
+<script>
+/* Animações (26/12/2026): barra de leitura, cabeçalho que encolhe, parallax leve, escalonamento, barras dos resultados e linha do método */
+(function () {
+  try {
+    var reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var h = document.querySelector("header"), foto = document.querySelector(".hero .foto");
+    var barra = document.createElement("div"); barra.className = "prog"; barra.setAttribute("aria-hidden", "true"); document.body.appendChild(barra);
+    var passos = document.querySelector(".passos"), lista = passos ? Array.prototype.slice.call(passos.querySelectorAll(".passo")) : [];
+    var ocupado = false;
+    function quadro() {
+      ocupado = false;
+      var y = window.pageYOffset || 0, vh = window.innerHeight, tot = document.documentElement.scrollHeight - vh;
+      if (h) h.classList.toggle("enc", y > 40);
+      barra.style.transform = "scaleX(" + (tot > 0 ? Math.min(1, y / tot) : 0) + ")";
+      if (foto && !reduz && y < 900 && window.innerWidth > 980) foto.style.setProperty("--py", Math.min(36, y * 0.045).toFixed(1) + "px");
+      if (passos && !document.documentElement.classList.contains("adiar")) {
+        var r = passos.getBoundingClientRect(), alvo = vh * 0.72;
+        var pr = Math.max(0, Math.min(1, (alvo - r.top) / Math.max(1, r.height)));
+        if (window.innerWidth > 1100) passos.style.setProperty("--prog", pr.toFixed(3));
+        lista.forEach(function (p) { var b = p.getBoundingClientRect(); p.classList.toggle("ativo", b.top + Math.min(b.height, 120) / 2 < alvo); });
+      }
+    }
+    window.addEventListener("scroll", function () { if (!ocupado) { ocupado = true; requestAnimationFrame(quadro); } }, { passive: true });
+    window.addEventListener("resize", quadro);
+    if (reduz) { quadro(); return; }
+    document.documentElement.classList.add("js-anim");
+    document.querySelectorAll(".rev").forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      if (i > 0 && !el.classList.contains("duelo")) {
+        el.style.transitionDelay = Math.min(i, 6) * 70 + "ms";
+        el.addEventListener("transitionend", function t(e) { if (e.propertyName === "opacity") { el.style.transitionDelay = ""; el.removeEventListener("transitionend", t); } });
+      }
+    });
+    document.querySelectorAll(".rc").forEach(function (c) {
+      var de = c.querySelector(".salto .de"), para = c.querySelector(".salto .para");
+      if (!de || !para) return;
+      var a = parseFloat(de.textContent.replace(",", ".")), b = parseFloat(para.textContent.replace(",", "."));
+      if (!(a > 0) || !(b > 0)) return;
+      var m = Math.max(a, b), w = document.createElement("div"); w.className = "barras"; w.setAttribute("aria-hidden", "true");
+      w.innerHTML = '<div class="barra"><span>Antes</span><div class="tr"><i style="--w:' + (a / m * 100).toFixed(1) + '%"></i></div></div><div class="barra v"><span>Depois</span><div class="tr"><i style="--w:' + (b / m * 100).toFixed(1) + '%"></i></div></div>';
+      c.appendChild(w);
+    });
+    quadro();
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
