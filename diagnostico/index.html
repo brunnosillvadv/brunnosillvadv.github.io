@@ -35,8 +35,39 @@ window.gtag("config", GA_ID);
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
     document.head.appendChild(s);
   }
-  document.addEventListener("click", carregar, {once: true});
-  window.addEventListener("load", function(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(carregar); }, 5000); });
+  /* consentimento (26/12/2026): o Google Analytics só carrega depois do "Aceitar" */
+  var CHAVE = "bs-cookies";
+  function escolha(){ try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
+  function guardar(v){ try { localStorage.setItem(CHAVE, v); } catch (e) {} }
+  function apagar(){
+    document.cookie.split(";").forEach(function(c){
+      var n = c.split("=")[0].trim(); if (n.indexOf("_ga") !== 0) return;
+      [location.hostname, "." + location.hostname, ""].forEach(function(d){ document.cookie = n + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : ""); });
+    });
+  }
+  function ligar(){ (window.requestIdleCallback || setTimeout)(carregar); }
+  function aviso(){
+    if (document.getElementById("bs-aviso")) return;
+    var priv = location.pathname.indexOf("/diagnostico") > -1 ? "../privacidade/" : "privacidade/";
+    var st = document.createElement("style");
+    st.textContent = "#bs-aviso{position:fixed;left:8px;right:8px;bottom:8px;z-index:90;max-width:400px;display:flex;gap:12px;align-items:center;background:#17171C;color:#E9E6E0;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:12.5px;line-height:1.4;font-family:inherit}#bs-aviso p{margin:0;flex:1;color:inherit;font-size:inherit}#bs-aviso a{color:#FF8A9B;text-decoration:underline}#bs-aviso div{display:flex;gap:8px;flex:none}#bs-aviso button{font:700 13px inherit;font-family:inherit;border-radius:9px;padding:10px 14px;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff}#bs-aviso button.bs-ok{background:#C8102E;border-color:#C8102E}#bs-aviso{flex-direction:column;align-items:stretch;gap:8px}@media (max-width:560px){#bs-aviso{max-width:none;font-size:11.5px}#bs-aviso button{flex:1;padding:8px}}body.bs-com-aviso .zap-fixo{bottom:calc(var(--bs-alt,80px) + 18px)!important}";
+    var d = document.createElement("div"); d.id = "bs-aviso"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Aviso de cookies");
+    d.innerHTML = '<p>Uso cookies do Google Analytics para medir as visitas. Só ligo se você aceitar. <a href="' + priv + '">Privacidade</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" class="bs-ok" data-v="sim">Aceitar</button></div>';
+    d.addEventListener("click", function(e){
+      var v = e.target.getAttribute && e.target.getAttribute("data-v"); if (!v) return;
+      e.stopPropagation(); guardar(v); d.remove(); document.body.classList.remove("bs-com-aviso");
+      if (v === "sim") ligar(); else apagar();
+    });
+    document.head.appendChild(st); document.body.appendChild(d); document.body.classList.add("bs-com-aviso");
+    document.documentElement.style.setProperty("--bs-alt", d.offsetHeight + "px");
+  }
+  window.addEventListener("load", function(){
+    var v = escolha();
+    if (v === "sim") setTimeout(ligar, 5000);
+    else if (v === "nao") apagar();
+    else { apagar(); aviso(); }
+  });
+  
 })();
 function medir(evento, params) {
   try {
